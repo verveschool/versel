@@ -24,7 +24,7 @@ const capabilities = [
   },
   {
     title: "Financial operations",
-    description: "Track obligations arising from placements, along with invoices, collections, and the follow-ups they require.",
+    description: "Planned: track obligations arising from placements, invoices, collections and follow-ups. Commercial posting is not available yet.",
   },
   {
     title: "Ownership and history",
@@ -42,7 +42,7 @@ export default function WorkspacePage() {
           <p className="page-lede">{description}</p>
           <div className="upgrade-actions">
             <a className="verve-primary upgrade-button" href="#workspace-access">Workspace access</a>
-            <a className="upgrade-text-link" href="https://susanoo.verveschool.com/">Open the design demo <span aria-hidden="true">↗</span></a>
+            <a className="upgrade-text-link" href="https://susanoo.verveschool.com/">Sign in to Workspace <span aria-hidden="true">↗</span></a>
           </div>
         </header>
 
@@ -54,7 +54,7 @@ export default function WorkspacePage() {
             height={640}
             sizes="(max-width: 1200px) 88vw, 1060px"
           />
-          <figcaption>Requirements view from the design demo. All records shown are synthetic.</figcaption>
+          <figcaption>Historical design preview — all records in this screenshot are synthetic. It does not show live Workspace data.</figcaption>
         </figure>
 
         <section className="upgrade-section" aria-labelledby="workspace-purpose">
@@ -71,8 +71,9 @@ export default function WorkspacePage() {
 
         <section id="workspace-access" className="upgrade-section workspace-access" aria-labelledby="access-title">
           <h2 id="access-title">Authorized access</h2>
-          <p>Operational access is reserved for authorized users. Production sign-in is pending. The current design demo uses synthetic records and resets changes on refresh.</p>
+          <p>Workspace requires a provisioned account. Internal hiring operations use authenticated access; the partner experience is limited to records shared with the relevant partner. Financial posting and reconciliation are not yet available.</p>
           <div className="upgrade-actions">
+            <a className="verve-primary upgrade-button" href="https://susanoo.verveschool.com/">Sign in <span aria-hidden="true">↗</span></a>
             <a className="upgrade-text-link" href="mailto:talent@verveschool.com?subject=VerveSchool%20Workspace%20access">Contact VerveSchool about access</a>
           </div>
         </section>

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function CommercialTerms() {
   return (
     <section
@@ -24,6 +26,12 @@ export function CommercialTerms() {
         No upfront hiring fee. Commercial terms and replacement coverage are
         subject to the agreement with your organisation.
       </p>
+      <p className="terms-note">
+        Before proceeding, request the written agreement for the fee basis and due date,
+        payment period, and the applicable replacement window, eligibility and exclusions.
+        The <Link className="text-primary underline underline-offset-4" href="/terms">Terms of Use</Link> explain that specific recruiting terms are agreed separately in writing.
+      </p>
+      <a className="upgrade-text-link" href="mailto:talent@verveschool.com?subject=Hiring%20partner%20commercial%20terms">Request written commercial terms <span aria-hidden="true">→</span></a>
     </section>
   );
 }

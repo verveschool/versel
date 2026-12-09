@@ -8,18 +8,18 @@ import { supportedFunctions } from "@/lib/hiring";
 const description =
   "Verveschool partners with companies and educational institutions on workforce planning, talent sourcing, candidate assessment, hiring coordination and employee support.";
 export const metadata: Metadata = {
-  title: { absolute: "Verveschool | Build a committed team" },
+  title: { absolute: "Verveschool | Find your next role. Build a committed team." },
   description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Verveschool | Build a committed team",
+    title: "Verveschool | Find your next role. Build a committed team.",
     description,
     url: "/",
     images: ["/social.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Verveschool | Build a committed team",
+    title: "Verveschool | Find your next role. Build a committed team.",
     description,
     images: ["/social.png"],
   },
@@ -77,24 +77,28 @@ export default function HomePage() {
       <main id="main-content" tabIndex={-1} className="upgrade-main">
         <section className="home-intro">
           <p className="brand-statement">The world moves for those who do.</p>
-          <h1>
-            Build a committed team.
-          </h1>
+          <h1>Find your next role.<br className="home-heading-break" /> Build a committed team.</h1>
           <div className="home-intro-detail">
             <p>
-              Verveschool helps companies and educational institutions plan their workforce and find the right people.
+              We connect candidates with customer-facing opportunities and help companies and educational institutions
+              plan, source and assess talent.
             </p>
-            <p>
-              We source and assess talent for customer-facing, business and academic roles, and stay in touch after people join.
-            </p>
-            <div className="upgrade-actions">
+          </div>
+          <div className="home-journeys" aria-label="Choose your journey">
+            <section aria-labelledby="candidate-journey">
+              <h2 id="candidate-journey">For candidates</h2>
+              <p>Explore customer-facing opportunities, how to apply and what happens next.</p>
+              <Link className="verve-primary upgrade-button" href="/candidates">
+                Find your next role <span aria-hidden="true">→</span>
+              </Link>
+            </section>
+            <section aria-labelledby="partner-journey">
+              <h2 id="partner-journey">For hiring partners</h2>
+              <p>Bring us a hiring requirement and learn how we find and introduce talent.</p>
               <Link className="verve-primary upgrade-button" href="/partners">
                 Explore hiring services <span aria-hidden="true">→</span>
               </Link>
-              <Link className="upgrade-text-link" href="/candidates">
-                Find your next role <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+            </section>
           </div>
         </section>
         <section className="upgrade-section home-functions" aria-labelledby="functions-title">
@@ -114,7 +118,7 @@ export default function HomePage() {
         </section>
         <section className="upgrade-section" aria-labelledby="process-title">
           <div className="section-intro">
-            <h2 id="process-title">Before the search. Beyond the hire.</h2>
+            <h2 id="process-title">How Verveschool works.</h2>
             <p>
               A thoughtful hiring process starts before the search and continues
               beyond the introduction.
@@ -122,7 +126,7 @@ export default function HomePage() {
           </div>
           <HiringProcess compact />
           <Link className="upgrade-text-link" href="/partners#how-hiring-works">
-            Explore our five-stage process <span aria-hidden="true">→</span>
+            Explore the detailed hiring process <span aria-hidden="true">→</span>
           </Link>
         </section>
         <section className="upgrade-section home-support">

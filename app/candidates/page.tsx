@@ -47,11 +47,11 @@ const stages = [
   },
   {
     title: "Scout conversation",
-    description: "Your scout discusses your expectations and looks at communication, consistency, and how your experience or interests fit the role.",
+    description: "Your scout discusses your expectations and experience in relation to the role. Screening and human assessment help us evaluate job-relevant communication and role alignment.",
   },
   {
     title: "Employer introduction",
-    description: "When there is a fit, we introduce you to the hiring team. The employer conducts interviews and makes the final decision. Timelines vary by role and employer.",
+    description: "When there is a fit, we coordinate an introduction to the hiring team. The employer conducts interviews and makes the final decision. An application does not guarantee an interview or offer; timelines vary.",
   },
 ]
 
@@ -102,8 +102,20 @@ export default function CandidatesPage() {
           <p className="candidate-followup">
             For a follow-up or correction, email{" "}
             <a className="text-primary underline underline-offset-4" href="mailto:talent@verveschool.com">talent@verveschool.com</a>.
-            We may share relevant information with the organisation involved in your hiring process.
-            See our{" "}<Link className="text-primary underline underline-offset-4" href="/privacy">Privacy Policy</Link>{" "}for details.
+            You can also ask your scout about the status of your application.
+          </p>
+        </section>
+
+        <section className="candidate-information" aria-labelledby="sharing-title">
+          <h2 id="sharing-title">Your information during hiring</h2>
+          <p>
+            We use the details you send to review fit and coordinate opportunities.
+            When a potential introduction is being coordinated, relevant information may be shared
+            with the people and organisation involved in the hiring process. You can ask about
+            what is shared or request a correction before sending more information.
+          </p>
+          <p><Link className="text-primary underline underline-offset-4" href="/privacy">Read our Privacy Policy</Link>{" · "}
+            <a className="text-primary underline underline-offset-4" href="mailto:talent@verveschool.com?subject=Candidate%20information%20or%20application">Contact the talent team</a>
           </p>
         </section>
 

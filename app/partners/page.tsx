@@ -5,6 +5,19 @@ import { HiringProcess } from "@/components/hiring-process";
 import { CommercialTerms } from "@/components/commercial-terms";
 import { supportedFunctions } from "@/lib/hiring";
 
+const briefMessage = `Hi Verveschool,
+
+I'd like to discuss a hiring requirement.
+
+Organisation:
+Role(s) and number of openings:
+Location / working arrangement:
+Key responsibilities and capabilities:
+Compensation range (if available):
+Hiring contact:
+`;
+const briefHref = `https://wa.me/917042873035?text=${encodeURIComponent(briefMessage)}`;
+
 const sections = [
   ["how-hiring-works", "The process"],
   ["growth-needs-people", "How we help"],
@@ -49,6 +62,12 @@ export default function PartnersPage() {
             Our five-stage hiring process
           </h2>
           <HiringProcess />
+          <div className="partner-introduction-note">
+            <h3>At the introduction stage</h3>
+            <p>We present a role-aligned shortlist and coordinate the next conversation.
+              Your hiring team interviews and decides. The exact candidate material needed
+              for the introduction can be discussed as part of your hiring requirement.</p>
+          </div>
         </section>
         <CommercialTerms />
         <section
@@ -97,17 +116,18 @@ export default function PartnersPage() {
           </div>
         </section>
         <section className="upgrade-section" aria-labelledby="past-work-title">
-          <h2 id="past-work-title">Organisations we’ve worked with</h2>
+          <h2 id="past-work-title">Examples of organisations we’ve worked with</h2>
+          <p className="relationship-note">These names reflect past work. They do not identify the type or current status of each relationship, or imply an endorsement.</p>
           <PartnerLogos />
         </section>
         <section id="next-steps" className="upgrade-section partner-cta">
           <h2>The world moves for those who do.</h2>
           <p>
             Tell us about the roles, capabilities and people your organisation
-            needs. We’ll begin by understanding the work.
+            needs. We’ll begin by understanding the work. The link opens a draft brief you can review and send when ready.
           </p>
-          <a className="verve-primary upgrade-button" href="https://wa.me/917042873035">
-            Chat with Duggal on WhatsApp <span aria-hidden="true">↗︎</span>
+          <a className="verve-primary upgrade-button" href={briefHref}>
+            Discuss a hiring requirement on WhatsApp <span aria-hidden="true">↗︎</span>
           </a>
         </section>
       </main>
