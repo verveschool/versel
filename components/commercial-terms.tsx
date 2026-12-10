@@ -1,43 +1,11 @@
 import Link from "next/link";
-
-const requestTermsMessage = "Hiring partner: request commercial terms";
-const requestTermsHref = `mailto:talent@verveschool.com?subject=${encodeURIComponent(requestTermsMessage)}`;
-
 export function CommercialTerms() {
   return (
-    <section
-      id="commercial-terms"
-      className="upgrade-section"
-      aria-labelledby="commercial-title"
-    >
-      <h2 id="commercial-title">Commercial Terms</h2>
-      <p className="commercial-intro">
-        We agree commercial terms in writing for each hiring relationship.
-        Request a proposal for your organisation and hiring requirement.
-      </p>
-      <dl className="commercial-terms">
-        <div>
-          <dt>Placement fee</dt>
-          <dd>The agreed fee and calculation basis, including which compensation components are included or excluded.</dd>
-        </div>
-        <div>
-          <dt>Payment timing</dt>
-          <dd>When the fee becomes earned and payable, and the conditions that apply to payment.</dd>
-        </div>
-        <div>
-          <dt>Replacement coverage</dt>
-          <dd>Any applicable coverage period, eligibility, exclusions and remedy under your agreement.</dd>
-        </div>
-      </dl>
-      <div className="upgrade-actions">
-        <a className="verve-primary upgrade-button" href={requestTermsHref}>
-          Request your commercial terms <span aria-hidden="true">→</span>
-        </a>
-        <Link className="upgrade-text-link" href="/terms">Read our Terms of Use</Link>
+    <section id="commercial-terms" className="editorial-section editorial-wrap terms-block">
+      <div><h2 className="section-display">Commercial terms, built around your needs.</h2><p>Every hiring relationship starts with an agreed set of written terms. We’ll tailor a proposal to your requirement.</p>
+        <a className="editorial-button" href="mailto:talent@verveschool.com?subject=Hiring%20partner%3A%20request%20commercial%20terms">Request commercial terms <span aria-hidden="true">→</span></a>
       </div>
-      <p className="terms-note">
-        Specific recruiting terms are agreed separately in writing.
-      </p>
+      <dl><div><dt>Placement fee</dt><dd>Agreed fee and compensation basis.</dd></div><div><dt>Payment timing</dt><dd>When your fee becomes earned and payable.</dd></div><div><dt>Replacement coverage</dt><dd>Eligibility, exclusions and remedies in your agreement.</dd></div><div><Link className="editorial-arrow" href="/terms">Terms of Use <span aria-hidden="true">→</span></Link></div></dl>
     </section>
-  );
+  )
 }

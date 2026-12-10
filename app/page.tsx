@@ -1,161 +1,73 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { HiringProcess } from "@/components/hiring-process";
-import { supportedFunctions } from "@/lib/hiring";
+import { PartnerLogos } from "@/components/partner-logos";
 
-const description =
-  "Verveschool partners with companies and educational institutions on workforce planning, talent sourcing, candidate assessment, hiring coordination and employee support.";
+const description = "Verveschool connects people with customer-facing roles and helps organisations build teams through thoughtful sourcing, assessment and hiring.";
 export const metadata: Metadata = {
-  title: { absolute: "Verveschool | Find your next role. Build a committed team." },
+  title: { absolute: "Verveschool — Good work starts with good people." },
   description,
   alternates: { canonical: "/" },
-  openGraph: {
-    title: "Verveschool | Find your next role. Build a committed team.",
-    description,
-    url: "/",
-    images: ["/social.png"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Verveschool | Find your next role. Build a committed team.",
-    description,
-    images: ["/social.png"],
-  },
 };
-
-const exploreLinks = [
-  {
-    href: "/candidates",
-    title: "Candidates",
-    description:
-      "Apply for customer-facing roles with companies that value communication, ownership, and long-term growth.",
-    cta: "Explore →",
-  },
-  {
-    href: "/partners",
-    title: "Hiring partners",
-    description:
-      "Everything you need to know before hiring through Verveschool.",
-    cta: "Explore →",
-  },
-  {
-    href: "/people",
-    title: "People",
-    description:
-      "Meet the people building Verveschool and the principles guiding every hiring decision.",
-    cta: "Explore →",
-  },
-  {
-    href: "/essays",
-    title: "Essays",
-    description:
-      "Read essays on hiring, sales, communication, and building organizations.",
-    cta: "Read →",
-  },
-  {
-    href: "/book",
-    title: "Hope Is the Enemy",
-    description:
-      "How to sell, persuade, and communicate without begging, hoping, or chasing people.",
-    cta: "Read →",
-  },
-  {
-    href: "https://wa.me/917042873035",
-    title: "Chat with Duggal",
-    description:
-      "Questions about hiring, recruiting, or anything else? Reach out directly on WhatsApp.",
-    cta: "Contact →",
-  },
-];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="public-site">
       <SiteHeader />
-      <main id="main-content" tabIndex={-1} className="upgrade-main">
-        <section className="home-intro">
-          <p className="brand-statement">The world moves for those who do.</p>
-          <h1>Find your next role.<br className="home-heading-break" /> Build a committed team.</h1>
-          <div className="home-intro-detail">
-            <p>
-              We connect candidates with customer-facing opportunities and help companies and educational institutions
-              plan, source and assess talent.
-            </p>
-          </div>
-          <div className="home-journeys" aria-label="Choose your journey">
-            <section aria-labelledby="candidate-journey">
-              <h2 id="candidate-journey">For candidates</h2>
-              <p>Explore customer-facing opportunities, how to apply and what happens next.</p>
-              <Link className="verve-primary upgrade-button" href="/candidates">
-                Find your next role <span aria-hidden="true">→</span>
-              </Link>
-            </section>
-            <section aria-labelledby="partner-journey">
-              <h2 id="partner-journey">For hiring partners</h2>
-              <p>Bring us a hiring requirement and learn how we find and introduce talent.</p>
-              <Link className="verve-primary upgrade-button" href="/partners">
-                Explore hiring services <span aria-hidden="true">→</span>
-              </Link>
-            </section>
+      <main id="main-content" tabIndex={-1}>
+        <section className="editorial-hero home-hero">
+          <div className="editorial-wrap hero-grid">
+            <div className="hero-copy">
+              <h1>Good work starts with good people.</h1>
+              <p>We connect people with customer-facing careers and help organisations hire for the work, not just the résumé.</p>
+              <div className="editorial-actions">
+                <Link className="editorial-button" href="/candidates">Find your next role <span aria-hidden="true">→</span></Link>
+                <Link className="editorial-arrow" href="/partners">Hire with us <span aria-hidden="true">→</span></Link>
+              </div>
+            </div>
+            <div className="hero-art">
+              <Image src="/brand/match.webp" alt="" fill priority sizes="(max-width: 760px) 100vw, 50vw" />
+            </div>
           </div>
         </section>
-        <section className="upgrade-section home-functions" aria-labelledby="functions-title">
-          <div className="section-intro">
-            <h2 id="functions-title">People who move the work forward.</h2>
-            <p>
-              From teams speaking to customers to people shaping the classroom,
-              we start with the work your organisation needs to do.
-            </p>
-          </div>
-          <p className="supported-functions">
-            {supportedFunctions.join(" · ")}
-          </p>
-          <Link className="upgrade-text-link" href="/partners#who-we-work-with">
-            See who we work with <span aria-hidden="true">→</span>
-          </Link>
-        </section>
-        <section className="upgrade-section" aria-labelledby="process-title">
-          <div className="section-intro">
-            <h2 id="process-title">How Verveschool works.</h2>
-            <p>
-              A thoughtful hiring process starts before the search and continues
-              beyond the introduction.
-            </p>
-          </div>
-          <HiringProcess compact />
-          <Link className="upgrade-text-link" href="/partners#how-hiring-works">
-            Explore the detailed hiring process <span aria-hidden="true">→</span>
-          </Link>
-        </section>
-        <section className="upgrade-section home-support">
-          <h2>The relationship continues after joining.</h2>
-          <div>
-            <p>
-              We stay in touch with employees as they settle into their roles.
-              We also work with organisations to understand retention challenges
-              and make better people decisions.
-            </p>
-            <p>
-              Human judgment, clear expectations and continuing conversations
-              are part of the work.
-            </p>
-            <a className="upgrade-text-link" href="https://wa.me/917042873035">
-              Discuss your workforce needs <span aria-hidden="true">↗</span>
-            </a>
+        <section className="editorial-section editorial-wrap">
+          <h2 className="section-display plum">Two sides. One better match.</h2>
+          <div className="journey-columns">
+            <div>
+              <p className="section-label">For candidates</p>
+              <h3>Find work that suits you.</h3>
+              <p>Whether you’re starting out or making your next move, we’ll look for work that aligns with your strengths.</p>
+              <Link className="editorial-arrow" href="/candidates">Explore your opportunities <span aria-hidden="true">→</span></Link>
+            </div>
+            <div>
+              <p className="section-label">For hiring partners</p>
+              <h3>Build a team that fits.</h3>
+              <p>We assess communication, expectations and role fit before candidates meet your hiring team.</p>
+              <Link className="editorial-arrow" href="/partners">Explore hiring <span aria-hidden="true">→</span></Link>
+            </div>
           </div>
         </section>
-        <section className="upgrade-section" aria-labelledby="explore-title">
-          <h2 id="explore-title">Explore Verveschool</h2>
-          <div className="explore-grid">
-            {exploreLinks.map((item) => (
-              <Link key={item.href} href={item.href} className="explore-item">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <span className="upgrade-text-link">{item.cta}</span>
-              </Link>
-            ))}
+        <section className="editorial-band plum-band">
+          <div className="editorial-wrap manifesto-grid">
+            <h2>Hiring doesn’t end on the first day.</h2>
+            <div><p>We find and assess candidates, coordinate introductions and stay in touch as people settle into their new roles.</p><Link className="editorial-arrow" href="/partners#how-hiring-works">Our hiring process <span aria-hidden="true">→</span></Link></div>
+          </div>
+        </section>
+        <section className="editorial-section editorial-wrap proof-section">
+          <h2 className="section-display">Organisations we’ve worked with.</h2>
+          <PartnerLogos />
+          <p className="proof-caption">Examples of past work; not a statement of current relationships or endorsement.</p>
+        </section>
+        <section className="editorial-band white-band">
+          <div className="editorial-wrap ideas-grid">
+            <h2 className="section-display">Ideas about work.</h2>
+            <nav aria-label="Explore Verveschool">
+              <Link className="editorial-arrow" href="/essays">Essays <span aria-hidden="true">→</span></Link>
+              <Link className="editorial-arrow" href="/people">People <span aria-hidden="true">→</span></Link>
+              <Link className="editorial-arrow" href="/book">Book <span aria-hidden="true">→</span></Link>
+            </nav>
           </div>
         </section>
       </main>

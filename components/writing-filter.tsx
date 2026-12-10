@@ -91,11 +91,11 @@ export function WritingFilter({ essays }: WritingFilterProps) {
               href={`/essays/${piece.slug}`}
               className="editorial-link group flex flex-col p-6"
             >
-              <h2 className="mb-3 font-serif text-lg text-white transition-colors group-hover:text-primary md:text-xl">
+              <h2 className="mb-3 font-serif text-lg text-foreground transition-colors group-hover:text-primary md:text-xl">
                 {piece.title}
               </h2>
 
-              <p className="mb-4 flex-1 leading-7 text-white/70">
+              <p className="mb-4 flex-1 leading-7 text-muted-foreground">
                 {piece.description}
               </p>
 

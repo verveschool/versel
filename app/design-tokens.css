@@ -1,4 +1,4 @@
-/* VerveSchool shared web tokens. Keep the public site and Workspace copies in sync. */
+/* Base web tokens; the original public editorial system overrides these in globals.css. */
 :root {
   color-scheme: dark;
   --verve-canvas: #141416;

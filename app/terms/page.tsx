@@ -69,27 +69,27 @@ export default function TermsPage() {
         <div className="reading-column">
           <section>
             <p className="section-kicker mb-4">Legal</p>
-            <h1 className="max-w-3xl font-semibold text-white">Terms</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">
+            <h1 className="max-w-3xl font-semibold text-foreground">Terms</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
               These terms explain the basic rules for using Verveschool's website and starting conversations with us.
             </p>
-            <p className="mt-4 text-sm text-white/45">Last updated: May 31, 2026</p>
+            <p className="mt-4 text-sm text-muted-foreground">Last updated: May 31, 2026</p>
           </section>
 
           <div className="mt-16 space-y-10">
             {sections.map((section) => (
               <section key={section.title}>
-                <h2 className="text-2xl font-semibold text-white">{section.title}</h2>
-                <p className="mt-4 max-w-3xl text-base leading-8 text-white/68">{section.body}</p>
+                <h2 className="text-2xl font-semibold text-foreground">{section.title}</h2>
+                <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">{section.body}</p>
               </section>
             ))}
           </div>
 
           <section className="mt-12 rounded-lg bg-card p-6">
-            <h2 className="text-2xl font-semibold text-white">Questions</h2>
-            <p className="mt-4 max-w-3xl text-base leading-8 text-white/70">
+            <h2 className="text-2xl font-semibold text-foreground">Questions</h2>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">
               If you have questions about these terms, contact us at{" "}
-              <a href="mailto:talent@verveschool.com" className="text-primary transition-colors hover:text-white">
+              <a href="mailto:talent@verveschool.com" className="text-primary transition-colors hover:text-foreground">
                 talent@verveschool.com
               </a>
               .

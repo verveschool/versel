@@ -42,12 +42,12 @@ export default function BookPage() {
 
       <main id="main-content" tabIndex={-1} className="standard-main">
         <section className="reading-column">
-          <h1 className="mb-6 font-serif text-[clamp(1.76rem,1.35rem+1.49vw,2.48rem)] text-white">
+          <h1 className="mb-6 font-serif text-[clamp(1.76rem,1.35rem+1.49vw,2.48rem)] text-foreground">
             {book?.title || "Book"}
           </h1>
           <p className="mb-4 text-sm text-muted-foreground">by {book.author}</p>
           <p className="mb-8 text-lg leading-8 text-primary">{book?.subtitle}</p>
-          <p className="text-lg leading-8 text-white/70">{book?.description}</p>
+          <p className="text-lg leading-8 text-muted-foreground">{book?.description}</p>
           {chapters[0] && (
             <Link href={`/book/${chapters[0].slug}`} className="verve-primary upgrade-button mt-6">Start reading</Link>
           )}
@@ -56,7 +56,7 @@ export default function BookPage() {
 
         <section className="reading-column mt-12 md:mt-16">
           <div className="mb-12 flex items-end justify-between gap-6">
-            <h2 className="font-serif text-2xl text-white">Chapters</h2>
+            <h2 className="font-serif text-2xl text-foreground">Chapters</h2>
           </div>
 
           <div className="grid gap-4">
@@ -67,14 +67,14 @@ export default function BookPage() {
                 className="editorial-link group px-6 py-8"
               >
                 <p className="mb-3 text-sm font-semibold text-primary">Chapter {chapter.chapterNumber}</p>
-                <h3 className="mb-4 font-serif text-2xl text-white transition-colors group-hover:text-primary">
+                <h3 className="mb-4 font-serif text-2xl text-foreground transition-colors group-hover:text-primary">
                   {chapter.title}
                 </h3>
-                <p className="mb-6 text-lg leading-8 text-white/70">
+                <p className="mb-6 text-lg leading-8 text-muted-foreground">
                   {chapter.description}
                 </p>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-white/50">{chapter.readingTime}</span>
+                  <span className="text-muted-foreground">{chapter.readingTime}</span>
                   <span className="text-primary transition group-hover:translate-x-1">
                     Read {"->"}
                   </span>

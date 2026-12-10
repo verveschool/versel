@@ -103,9 +103,9 @@ export const supportedFunctions = [
 // Confirmed by the owner: AI screening precedes human assessment.
 export const hiringStages = [
   {
-    title: "Define Hiring Needs",
+    title: "Define the role",
     description:
-      "We work with your team to understand responsibilities, required capabilities and the ideal candidate profile before the search begins.",
+      "We agree on responsibilities, required capabilities and what success in the role looks like before the search begins.",
     activities: [
       "Role Definition",
       "Hiring Requirements",
@@ -113,21 +113,21 @@ export const hiringStages = [
     ],
   },
   {
-    title: "Talent Sourcing",
+    title: "Find relevant people",
     description:
-      "We identify relevant talent, approach candidates directly and understand their experience, interests and expectations.",
+      "Our scouts identify relevant talent, reach out directly and understand each candidate’s experience and expectations.",
     activities: ["Targeted Search", "Direct Outreach", "Candidate Engagement"],
   },
   {
-    title: "Candidate Assessment",
+    title: "Assess for the work",
     description:
-      "We use AI screening and human assessment to review communication, expectations and role alignment before shortlisting.",
+      "AI screening comes first, followed by human assessment of communication, expectations and fit for the role.",
     activities: ["AI Screening", "Human Assessment", "Role Alignment"],
   },
   {
-    title: "Hiring Coordination",
+    title: "Meet and hire",
     description:
-      "We present the shortlist and coordinate hiring. Your team conducts interviews and makes the final selection.",
+      "We introduce shortlisted candidates and coordinate interviews. Your team interviews and makes the final selection.",
     activities: [
       "Candidate Shortlist",
       "Interview Scheduling",
@@ -135,9 +135,9 @@ export const hiringStages = [
     ],
   },
   {
-    title: "Employee Support",
+    title: "Support the transition",
     description:
-      "After joining, we stay in touch with employees, offering human support as they settle into their new role and navigate the transition.",
+      "We check in after joining, helping employees navigate the transition into their new role.",
     activities: [
       "Employee Check-ins",
       "Transition Support",
