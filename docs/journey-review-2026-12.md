@@ -20,7 +20,7 @@ People records/photos, essays, book arguments and chapters, legal policy text, r
 
 ## Approval gates
 
-Previous design-qa.md and docs/website-upgrade.md record prior owner approval of the five-stage partner process, 24 existing reference logos and headline commercial terms. The owner indicated a sample agreement, additional logos and a revised workflow taxonomy will be supplied. This is a review branch: do not merge or publish new detailed terms or new logos before confirmation.
+Previous design-qa.md and docs/website-upgrade.md record prior owner approval of the five-stage partner process, 24 existing reference logos and headline commercial terms. A partner-specific agreement sample has been supplied for design review; public headline terms remain indicative because written agreements may vary. Additional logo approvals and the revised workflow taxonomy are pending. No partner-specific figures, documents or terms from the sample have been placed in public source. This is a review branch: do not merge or publish new detailed terms or new logos before confirmation.
 
 1. Confirm fee basis, entitlement trigger, Net 30 starting event, replacement period/eligibility/exclusions/remedy and agreement variations. A partner-specific sample does not establish universal terms.
 2. Confirm new assets/names, relationship category (past/current client, collaborator, portfolio or other) and permission for public display. Review the existing 24 references too; partner-logo-review.csv is an inventory, not new approval.

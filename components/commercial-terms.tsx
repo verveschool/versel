@@ -8,6 +8,7 @@ export function CommercialTerms() {
       aria-labelledby="commercial-title"
     >
       <h2 id="commercial-title">Commercial Terms</h2>
+      <p className="terms-note commercial-qualifier">Indicative headline terms. The applicable rate, fee entitlement, payment timing and replacement coverage depend on your written agreement.</p>
       <dl className="commercial-terms">
         <div>
           <dt>10%</dt>
