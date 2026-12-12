@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/social.png",
-        width: 1200,
-        height: 600,
+        url: "/brand/match.webp",
+        width: 1122,
+        height: 1402,
         alt: "Verveschool",
       },
     ],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Verveschool",
     description:
       "Explore roles in sales, education and customer care. Meet a Verveschool scout or tell us who you’re hiring.",
-    images: ["/social.png"],
+    images: ["/brand/match.webp"],
   },
   robots: {
     index: true,

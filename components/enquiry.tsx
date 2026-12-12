@@ -28,7 +28,7 @@ export function Enquiry({
     if (
       !String(data.name || "").trim() ||
       !String(data.subject || "").trim() ||
-      ((general || kind === "hiring") && !String(data.note || "").trim())
+      !String(data.phone || "").trim()
     ) {
       show("Fill in the required fields before sending.");
       return;
@@ -43,6 +43,7 @@ export function Enquiry({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
+          note: `Phone: ${String(data.phone)}`,
           kind,
           id: id.current,
           consent: data.consent === "on",
@@ -106,8 +107,8 @@ export function Enquiry({
           : kind === "terms"
             ? "Give us a little context so we can discuss fees, payment and replacement terms."
             : kind === "hiring"
-              ? "What will the person do in their first month? A short brief is enough."
-              : "Send a message straight to the Verveschool team."}
+              ? "Leave your details and we’ll get in touch."
+              : "Leave your details and we’ll get in touch."}
       </p>
       <form onSubmit={submit}>
         <fieldset disabled={state === "sending"}>
@@ -168,21 +169,8 @@ export function Enquiry({
             </label>
           )}
           <label>
-            {candidate
-              ? "City, experience and availability"
-              : general
-                ? "Message"
-                : kind === "terms"
-                  ? "Hiring plans"
-                  : "Role, location, pay and openings"}
-            {(candidate || kind === "terms") && <small> Optional</small>}
-            <textarea
-              key={kind}
-              name="note"
-              rows={4}
-              required={general || kind === "hiring"}
-              maxLength={2000}
-            />
+            Phone number
+            <input name="phone" type="tel" autoComplete="tel" maxLength={30} required />
           </label>
           <input
             type="text"
