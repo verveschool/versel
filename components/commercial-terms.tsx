@@ -10,10 +10,7 @@ export function CommercialTerms() {
           We agree fees, payment dates and replacement terms with each
           organisation in writing.
         </p>
-        <a
-          className="editorial-button"
-          href="mailto:talent@verveschool.com?subject=Hiring%20partner%3A%20request%20commercial%20terms"
-        >
+        <a className="editorial-button" href="/contact?type=terms">
           Request commercial terms <span aria-hidden="true">→</span>
         </a>
       </div>

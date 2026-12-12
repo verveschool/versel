@@ -26,11 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/partners" },
 };
 
-const briefHref =
-  "https://wa.me/917042873035?text=" +
-  encodeURIComponent(
-    "Hi Verveschool,\n\nI'd like to discuss a hiring requirement.\n\nOrganisation:\nRole(s) and number of openings:\nLocation / working arrangement:\nKey responsibilities and capabilities:\nCompensation range (if available):\nHiring contact:",
-  );
+const briefHref = "/contact?type=hiring";
 
 export default function PartnersPage() {
   return (
@@ -46,22 +42,7 @@ export default function PartnersPage() {
             </p>
             <div className="editorial-actions">
               <a className="editorial-button" href={briefHref}>
-                Share a role on WhatsApp{" "}
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                >
-                  <path
-                    d="M4 12 12 4M5 4H12V11"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                Share a role
               </a>
               <a className="editorial-arrow" href="#commercial-terms">
                 Commercial terms <span aria-hidden="true">↓</span>
@@ -87,26 +68,11 @@ export default function PartnersPage() {
         </section>
         <section id="next-steps" className="editorial-band plum-band">
           <div className="editorial-wrap manifesto-grid">
-            <h2>Send us your JD</h2>
+            <h2>Ready to hire?</h2>
             <div>
               <p>Include the location, pay range and number of openings.</p>
               <a className="editorial-button inverse-button" href={briefHref}>
-                Start a hiring conversation{" "}
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                >
-                  <path
-                    d="M4 12 12 4M5 4H12V11"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                Share a role
               </a>
             </div>
           </div>
