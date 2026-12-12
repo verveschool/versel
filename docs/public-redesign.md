@@ -1,6 +1,6 @@
 # Public website review
 
-The opening pairs the existing sculpture with a compact introduction and two destinations. Candidates can go straight to a job description. Hiring partners can send a brief or ask for their own terms. The eight existing organisation marks describe past work.
+The opening pairs the existing sculpture with a compact introduction and two destinations. Candidates can go straight to a job description. Hiring partners can send a brief or ask for their own terms. The organisation list combines available logos and text names.
 
 ## Maintaining jobs
 

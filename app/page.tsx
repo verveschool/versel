@@ -70,7 +70,6 @@ export default function Home() {
           </section>
         )}
         <section className="proof-section">
-          <h2>Organisations we’ve worked with</h2>
           <PartnerLogos />
         </section>
       </main>

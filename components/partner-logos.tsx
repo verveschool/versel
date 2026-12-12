@@ -1,39 +1,31 @@
 import { hiringPartners } from "@/lib/hiring";
 
-const featuredNames = [
+const names = [
+  "Project Studio",
   "Scaler",
-  "Vedantu",
-  "Infinity Learn",
-  "BrightCHAMPS",
-  "Leverage Edu",
+  "YesMadam",
   "University Living",
-  "Crio.Do",
-  "AlmaBetter",
+  "Akrys AI",
+  "Ikigai School of AI",
+  "Meritshot",
+  "Cerebrate Solutions",
 ];
-const featuredPartners = featuredNames.map((name) =>
-  hiringPartners.find((partner) => partner.name === name)!,
-);
-function LogoList({ partners }: { partners: typeof hiringPartners }) {
-  return (
-    <ul
-      className="partner-logos"
-      aria-label="Organisations we have worked with"
-    >
-      {partners.map((partner) => (
-        <li key={partner.name}>
-          <img
-            src={partner.src}
-            alt={`${partner.name} logo`}
-            width={160}
-            height={56}
-            loading="lazy"
-          />
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function PartnerLogos() {
-  return <LogoList partners={featuredPartners} />;
+  return (
+    <ul className="partner-logos" aria-label="Selected organisations we’ve worked with">
+      {names.map((name) => {
+        const partner = hiringPartners.find((item) => item.name === name);
+        return (
+          <li key={name}>
+            {partner ? (
+              <img src={partner.src} alt={name} width={140} height={36} loading="lazy" />
+            ) : (
+              <span>{name}</span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
 }

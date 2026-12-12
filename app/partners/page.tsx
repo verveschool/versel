@@ -82,12 +82,7 @@ export default function PartnersPage() {
           id="what-partners-can-expect"
         >
           <div className="editorial-wrap proof-section">
-            <h2 className="section-display">Organisations we’ve worked with</h2>
             <PartnerLogos />
-            <p className="proof-caption">
-              Examples of past work; not a statement of current relationships or
-              endorsement.
-            </p>
           </div>
         </section>
         <section id="next-steps" className="editorial-band plum-band">
