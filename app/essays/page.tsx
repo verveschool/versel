@@ -44,10 +44,10 @@ export default function EssaysPage() {
       <main id="main-content" tabIndex={-1} className="standard-main">
         <div className="w-full">
           <section className="mb-16">
-            <h1 className="mb-8 font-serif text-[clamp(1.76rem,1.35rem+1.49vw,2.48rem)] text-white">
+            <h1 className="mb-8 font-serif text-[clamp(1.76rem,1.35rem+1.49vw,2.48rem)] text-foreground">
               Essays
             </h1>
-            <p className="text-lg leading-8 text-white/70">
+            <p className="text-lg leading-8 text-muted-foreground">
               Operating notes for founders, sales leaders, and anyone who wants to think more deeply about hiring, sales, and the work behind them.
             </p>
           </section>

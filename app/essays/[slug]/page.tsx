@@ -93,12 +93,12 @@ export default async function EssayPage({ params }: EssayPageProps) {
 
       <main id="main-content" tabIndex={-1} className="standard-main">
         <article className="reading-column">
-          <Link href="/essays" className="mb-10 inline-flex text-sm text-white/55 transition-colors hover:text-primary">
+          <Link href="/essays" className="mb-10 inline-flex text-sm text-muted-foreground transition-colors hover:text-primary">
             ← all essays
           </Link>
           <header className="mb-12">
-            <h1 className="mb-8 font-serif text-white">{piece.title}</h1>
-            <p className="mb-8 text-lg leading-8 text-white/70">{piece.description}</p>
+            <h1 className="mb-8 font-serif text-foreground">{piece.title}</h1>
+            <p className="mb-8 text-lg leading-8 text-muted-foreground">{piece.description}</p>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
               <span>{formatWritingDate(piece.date)}</span>
               <span aria-hidden="true">·</span>
@@ -115,8 +115,8 @@ export default async function EssayPage({ params }: EssayPageProps) {
           <section className="reading-column mt-16">
             <div className="grid gap-4">
               {relatedPieces.map((relatedPiece) => (
-                <Link key={relatedPiece.slug} href={`/essays/${relatedPiece.slug}`} className="group border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-primary/60">
-                  <h2 className="font-serif text-white transition-colors group-hover:text-primary">{relatedPiece.title}</h2>
+                <Link key={relatedPiece.slug} href={`/essays/${relatedPiece.slug}`} className="group border border-border bg-card p-6 transition-colors hover:border-primary/60">
+                  <h2 className="font-serif text-foreground transition-colors group-hover:text-primary">{relatedPiece.title}</h2>
                 </Link>
               ))}
             </div>

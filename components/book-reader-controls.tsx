@@ -37,7 +37,7 @@ export function BookProgressBar() {
   }, [])
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 h-px bg-white/10" aria-hidden="true">
+    <div className="fixed inset-x-0 top-0 z-50 h-px bg-border" aria-hidden="true">
       <div className="h-full bg-primary transition-[width] duration-200 ease-out" style={{ width: `${progress}%` }} />
     </div>
   )
@@ -107,8 +107,8 @@ export function BookSidebar({ chapters, activeSlug }: Pick<BookReaderControlsPro
                 aria-current={active ? "page" : undefined}
                 className={`group relative block border-l px-4 py-3 transition duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${
                   active
-                    ? "border-primary bg-primary/10 text-white"
-                    : "border-white/10 text-white/70 hover:border-primary/70 hover:bg-white/[0.035] hover:text-white"
+                    ? "border-primary bg-primary/10 text-foreground"
+                    : "border-border text-muted-foreground hover:border-primary/70 hover:bg-accent hover:text-foreground"
                 }`}
                 onClick={() => setOpen(false)}
               >

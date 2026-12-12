@@ -1,24 +1,12 @@
 import { hiringStages } from "@/lib/hiring";
-
-export function HiringProcess({ compact = false }: { compact?: boolean }) {
+export function HiringProcess() {
   return (
-    <ol className={`hiring-process ${compact ? "hiring-process-compact" : ""}`}>
+    <ol className="editorial-steps">
       {hiringStages.map((stage, index) => (
-        <li key={stage.title} className="hiring-stage">
-          <span className="stage-number" aria-label={`Stage ${index + 1}`}>
-            {String(index + 1).padStart(2, "0")}
-          </span>
+        <li key={stage.title}>
+          <span className="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
           <h3>{stage.title}</h3>
-          {!compact && (
-            <>
-              <p>{stage.description}</p>
-              <ul className="stage-activities">
-                {stage.activities.map((activity) => (
-                  <li key={activity}>{activity}</li>
-                ))}
-              </ul>
-            </>
-          )}
+          <p>{stage.description}</p>
         </li>
       ))}
     </ol>

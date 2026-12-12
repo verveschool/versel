@@ -193,7 +193,7 @@ function initialsFromName(name: string) {
 function PeopleGroup({ title, people }: { title: string; people: PersonCard[] }) {
   return (
     <div>
-      <h3 className="people-group-title">{title}</h3>
+      {title && <h3 className="people-group-title">{title}</h3>}
       <ul className="people-grid">
         {people.map((person) => (
           <li key={person.name}>
@@ -212,7 +212,7 @@ function PeopleGroup({ title, people }: { title: string; people: PersonCard[] })
               <h4>
                 {person.linkedin ? (
                   <Link href={person.linkedin} target="_blank" rel="noopener noreferrer">
-                    {person.name}<span className="sr-only"> on LinkedIn</span> <span aria-hidden="true">↗</span>
+                    {person.name}<span className="sr-only"> on LinkedIn</span> <span aria-hidden="true">↗︎</span>
                   </Link>
                 ) : person.name}
               </h4>
@@ -235,13 +235,13 @@ export default function PeoplePage() {
           <p className="page-lede">Meet the Verveschool team and people from the industries we work with.</p>
         </header>
         <section className="upgrade-section people-section" aria-labelledby="unit-title">
-          <h2 id="unit-title">The Unit</h2>
+          <h2 id="unit-title">Our team</h2>
           <PeopleGroup title="Leadership and Founder’s Office" people={leadershipTeam} />
           <PeopleGroup title="Talent Operations" people={talentPartners} />
         </section>
         <section className="upgrade-section people-section" aria-labelledby="alliance-title">
-          <h2 id="alliance-title">The Alliance</h2>
-          <PeopleGroup title="Industry partners" people={industryPartners} />
+          <h2 id="alliance-title">Industry partners</h2>
+          <PeopleGroup title="" people={industryPartners} />
         </section>
       </main>
       <SiteFooter />

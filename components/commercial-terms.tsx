@@ -2,28 +2,21 @@ export function CommercialTerms() {
   return (
     <section
       id="commercial-terms"
-      className="upgrade-section"
-      aria-labelledby="commercial-title"
+      className="editorial-section editorial-wrap terms-block"
     >
-      <h2 id="commercial-title">Commercial Terms</h2>
-      <dl className="commercial-terms">
-        <div>
-          <dt>10%</dt>
-          <dd>Success fee on fixed annual CTC</dd>
-        </div>
-        <div>
-          <dt>Net 30</dt>
-          <dd>Payment terms</dd>
-        </div>
-        <div>
-          <dt>90 Days</dt>
-          <dd>Replacement guarantee</dd>
-        </div>
-      </dl>
-      <p className="terms-note">
-        No upfront hiring fee. Commercial terms and replacement coverage are
-        subject to the agreement with your organisation.
-      </p>
+      <div>
+        <h2 className="section-display">Commercial terms</h2>
+        <p>
+          We agree fees, payment dates and replacement terms with each
+          organisation in writing.
+        </p>
+        <a
+          className="editorial-button"
+          href="mailto:talent@verveschool.com?subject=Hiring%20partner%3A%20request%20commercial%20terms"
+        >
+          Request commercial terms <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </section>
   );
 }

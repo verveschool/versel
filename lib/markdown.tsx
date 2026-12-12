@@ -95,10 +95,10 @@ function renderInlineTokens(tokens: InlineToken[]): ReactNode[] {
     if (token.type === "em") return <em key={index}>{renderInlineTokens(token.children)}</em>
     if (token.type === "code") return <code key={index}>{token.value}</code>
     if (token.type === "image") {
-      return <img key={index} src={token.src} alt={token.alt} className="my-10 h-auto w-full border border-white/10 object-cover" loading="lazy" decoding="async" />
+      return <img key={index} src={token.src} alt={token.alt} className="my-10 h-auto w-full border border-border object-cover" loading="lazy" decoding="async" />
     }
 
-    const className = "text-primary underline underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+    const className = "text-primary underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     return token.href.startsWith("/") ? (
       <Link key={index} href={token.href} className={className}>{renderInlineTokens(token.children)}</Link>
     ) : (
@@ -115,7 +115,7 @@ function renderTable(block: string, key: number) {
   const rows = block.trim().split("\n").map((line) => line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim()))
   const [head, , ...body] = rows
   return (
-    <div key={key} className="my-10 overflow-x-auto border border-white/10">
+    <div key={key} className="my-10 overflow-x-auto border border-border">
       <table>
         <thead><tr>{head.map((cell) => <th key={cell}>{renderInline(cell)}</th>)}</tr></thead>
         <tbody>{body.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`}>{renderInline(cell)}</td>)}</tr>)}</tbody>
