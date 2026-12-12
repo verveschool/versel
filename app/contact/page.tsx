@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { Enquiry } from "@/components/enquiry";
 export const metadata = {
   title: "Contact",
-  description: "Send Verveschool your profile, a hiring brief or a question.",
+  description: "Request a call about jobs, hiring or commercial terms.",
   alternates: { canonical: "/contact" },
 };
 export default async function Contact({

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { ContactDialog } from "@/components/contact-dialog";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.verveschool.com"),
@@ -23,9 +24,9 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/brand/match.webp",
-        width: 1122,
-        height: 1402,
+        url: "/verve-share.jpg",
+        width: 1200,
+        height: 630,
         alt: "Verveschool",
       },
     ],
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     title: "Verveschool",
     description:
       "Explore roles in sales, education and customer care. Meet a Verveschool scout or tell us who you’re hiring.",
-    images: ["/brand/match.webp"],
+    images: ["/verve-share.jpg"],
   },
   robots: {
     index: true,
@@ -139,6 +140,7 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <ContactDialog />
         <Analytics />
       </body>
     </html>

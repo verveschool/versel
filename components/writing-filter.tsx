@@ -63,8 +63,8 @@ export function WritingFilter({ essays }: WritingFilterProps) {
   }, [essays, query, category]);
 
   return (
-    <section className="mt-12">
-      <div className="mb-10">
+    <section className="archive">
+      <div className="archive-tools">
         <label htmlFor="essay-search" className="sr-only">
           Search essays
         </label>
@@ -99,12 +99,12 @@ export function WritingFilter({ essays }: WritingFilterProps) {
         <p
           role="status"
           aria-live="polite"
-          className="mt-3 text-sm text-muted-foreground"
+          className={category || query ? "results" : "sr-only"}
         >
           {filteredEssays.length} of {essays.length} essays{" "}
           {(category || query) && filteredEssays.length > 0 && (
             <button
-              className="editorial-arrow ml-4"
+              className="ml-4 text-primary cursor-pointer"
               onClick={() => {
                 filter("", "");
                 document.getElementById("essay-search")?.focus();
@@ -117,30 +117,16 @@ export function WritingFilter({ essays }: WritingFilterProps) {
       </div>
 
       {filteredEssays.length > 0 ? (
-        <div className="space-y-6">
-          {filteredEssays.map((piece) => (
-            <Link
-              key={piece.slug}
-              href={`/essays/${piece.slug}`}
-              className="editorial-link group flex flex-col p-6"
-            >
-              <h2 className="mb-3 font-serif text-lg text-foreground transition-colors group-hover:text-primary md:text-xl">
-                {piece.title}
-              </h2>
-
-              <p className="mb-4 flex-1 leading-7 text-muted-foreground">
-                {piece.description}
-              </p>
-
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">
-                  {piece.category} · {piece.readingTime}
-                </span>
-
-                <span className="text-sm text-primary transition group-hover:translate-x-1">
-                  Read →
-                </span>
-              </div>
+        <div className="stories">
+          {filteredEssays.map((piece, index) => (
+            <Link key={piece.slug} href={`/essays/${piece.slug}`}
+              className={!category && !query && index === 0 ? "lead-story" : ""}>
+              <span>{piece.category} · {piece.readingTime}</span>
+              <h2>{piece.title}</h2>
+              <p>{piece.description}</p>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
             </Link>
           ))}
         </div>

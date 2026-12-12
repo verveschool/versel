@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     url: "/privacy",
     images: [
       {
-        url: "/social.png",
+        url: "/verve-share.jpg",
         width: 1200,
-        height: 600,
+        height: 630,
         alt: "Verveschool",
       },
     ],
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Verveschool",
     description:
       "Learn how Verveschool collects, uses, and protects information shared by candidates, hiring partners, and website visitors.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
 };
 
 const sections = [
   {
     title: "Website enquiries",
-    body: "When you submit a form we store your name, email, request and any profile link you provide in our private Workspace. Executive users review these details to respond, discuss hiring or consider you for roles. You can request a correction or deletion through our contact form.",
+    body: "When you submit a form we store your name, phone number, email, request and any profile link you provide in our private Workspace. Executive users review these details to respond, discuss hiring or consider you for roles. You can request a correction or deletion through our contact form.",
   },
   {
     title: "Saved on this device",

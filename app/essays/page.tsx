@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     url: "/essays",
     images: [
       {
-        url: "/social.png",
+        url: "/verve-share.jpg",
         width: 1200,
-        height: 600,
+        height: 630,
         alt: "Verveschool",
       },
     ],
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: "Essays",
     description:
       "Read Verveschool essays on sales hiring, early-career talent development, and practical operating notes for growth teams.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
 };
 export default function EssaysPage() {
@@ -41,16 +41,13 @@ export default function EssaysPage() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
 
-      <main id="main-content" tabIndex={-1} className="standard-main">
+      <main id="main-content" tabIndex={-1} className="editorial-wrap journal">
         <div className="w-full">
           <section className="essays-intro">
             <h1 className="essays-title">
               Essays
             </h1>
-            <p className="text-lg leading-8 text-muted-foreground">
-              Who gets better after feedback? What makes a sale fall apart?
-              Notes on hiring, selling and running a team.
-            </p>
+            <p>Notes on hiring, selling and running a team.</p>
           </section>
 
           <WritingFilter

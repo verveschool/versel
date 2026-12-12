@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     url: "/terms",
     images: [
       {
-        url: "/social.png",
+        url: "/verve-share.jpg",
         width: 1200,
-        height: 600,
+        height: 630,
         alt: "Verveschool",
       },
     ],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "Terms of Use | Verveschool",
     description:
       "Review the terms that govern use of Verveschool's website, hiring partner conversations, and candidate support resources.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
 }
 

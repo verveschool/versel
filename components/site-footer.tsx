@@ -7,7 +7,7 @@ const groups = [
     ["Hiring partners", "/partners"],
   ],
   [
-    "Verveschool",
+    "About",
     ["People", "/people"],
     ["Essays", "/essays"],
     ["Book", "/book"],
@@ -23,14 +23,19 @@ export function SiteFooter() {
   return (
     <footer className="foot">
       <div className="editorial-wrap">
-        <div className="foot-head">
+        <div className="foot-grid">
+        <div className="foot-identity">
           <Link href="/" className="editorial-wordmark">
             <img src="/logo.png" width="30" height="30" alt="" />
             Verveschool
           </Link>
-          <Link href="/workspace">
-            Workspace
-          </Link>
+          <address>
+            <a href="tel:+917042873035">+91 70428 73035</a>
+            <a href="mailto:talent@verveschool.com">talent@verveschool.com</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=20+H+1A+Sector+63+Noida+201301" target="_blank" rel="noopener noreferrer">
+              20 H 1A, Sector 63<br />Noida, Uttar Pradesh 201301
+            </a>
+          </address>
         </div>
         <div className="foot-links">
           {groups.map(([name, ...links]) => (
@@ -44,14 +49,11 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-        <address className="footer-contact">
-          <a href="tel:+917042873035">+91 70428 73035</a>
-          <a href="mailto:talent@verveschool.com">talent@verveschool.com</a>
-          <span>20 H 1A, Sector 63, Noida 201301</span>
-        </address>
+        </div>
         <div className="foot-tail">
           <p>© {new Date().getFullYear()} Jiraiya Education LLP</p>
           <nav aria-label="Legal">
+            <Link href="/workspace">Workspace</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
           </nav>
