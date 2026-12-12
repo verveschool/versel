@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Candidates", description: "Find cust
 
 const applyHref = "https://wa.me/917042873035?text=" + encodeURIComponent("Hi Verveschool,\n\nI would like to apply for customer-facing roles.\n\nName:\nCity:\nCurrent role:\nYears of experience:\nLinkedIn:\nResume:\nWhy do you think you would do well in a customer-facing role?");
 const stages = [
-  ["Tell us about yourself", "Share your résumé, city, experience and a little about why customer-facing work suits you. We review against current hiring requirements."],
+  ["Tell us about yourself", "Share your résumé, city, experience and a little about why customer-facing work suits you. We check your profile against current openings."],
   ["Meet your scout", "If there is a match, we’ll discuss your goals, expectations and experience. Screening and human assessment help us understand your fit."],
   ["Meet the hiring team", "When there is a fit, we coordinate the introduction. The employer interviews and makes the final decision."],
 ];
@@ -24,11 +24,10 @@ export default function CandidatesPage() {
       <main id="main-content" tabIndex={-1}>
         <header className="editorial-wrap detail-hero">
           <div>
-            <h1>Find work that brings out your potential.</h1>
-            <p>Customer-facing opportunities for people who are ready to learn, communicate and grow.</p>
-            <div className="editorial-actions"><a className="editorial-button" href={applyHref}>Apply on WhatsApp <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4H12V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a><a className="editorial-arrow" href="#after-applying">What happens next <span aria-hidden="true">↓</span></a></div>
+            <h1>Find your next role.</h1>
+            <p>Explore sales, counselling and customer support roles. We work with freshers and experienced candidates.</p>
+            <div className="editorial-actions"><Link className="editorial-button" href="/jobs">Explore jobs</Link><a className="editorial-arrow" href={applyHref}>Apply on WhatsApp <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4H12V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a><a className="editorial-arrow" href="#after-applying">What happens next <span aria-hidden="true">↓</span></a></div>
           </div>
-          <div className="detail-aside"><p className="section-label">Experience</p><p>For freshers and experienced candidates alike.</p></div>
         </header>
         <section className="editorial-band white-band" id="roles">
           <div className="editorial-wrap">
@@ -50,7 +49,7 @@ export default function CandidatesPage() {
         </section>
         <section id="faq" className="editorial-band white-band">
           <div className="editorial-wrap faq-layout">
-            <h2 className="section-display">A few things to know.</h2>
+            <h2 className="section-display">Questions about applying</h2>
             <div className="editorial-faq">{faqs.map(([question,answer]) => <details key={question}><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div>
           </div>
         </section>
@@ -60,7 +59,7 @@ export default function CandidatesPage() {
           <Link className="editorial-arrow" href="/privacy">Privacy Policy <span aria-hidden="true">→</span></Link>
         </section>
         <section className="editorial-band plum-band">
-          <div className="editorial-wrap manifesto-grid"><h2>Ready to make your next move?</h2><div><p>Tell us a little about yourself. We’ll take it from there if there’s a match.</p><a className="editorial-button inverse-button" href={applyHref}>Apply on WhatsApp <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4H12V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a></div></div>
+          <div className="editorial-wrap manifesto-grid"><h2>Share your profile</h2><div><p>Send your résumé and city. A scout will contact you if a role fits.</p><a className="editorial-button inverse-button" href={applyHref}>Apply on WhatsApp <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4H12V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a></div></div>
         </section>
       </main>
       <SiteFooter />

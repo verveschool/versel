@@ -13,10 +13,6 @@ const featuredNames = [
 const featuredPartners = featuredNames.map((name) =>
   hiringPartners.find((partner) => partner.name === name)!,
 );
-const additionalPartners = hiringPartners.filter(
-  (partner) => !featuredNames.includes(partner.name),
-);
-
 function LogoList({ partners }: { partners: typeof hiringPartners }) {
   return (
     <ul
@@ -39,16 +35,5 @@ function LogoList({ partners }: { partners: typeof hiringPartners }) {
 }
 
 export function PartnerLogos() {
-  return (
-    <>
-      <LogoList partners={featuredPartners} />
-      <details className="additional-partners">
-        <summary>
-          More organisations we’ve worked with{" "}
-          <span>({additionalPartners.length})</span>
-        </summary>
-        <LogoList partners={additionalPartners} />
-      </details>
-    </>
-  );
+  return <LogoList partners={featuredPartners} />;
 }

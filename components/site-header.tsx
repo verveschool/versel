@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation"
 import { useRef, useState } from "react"
 
 const navLinks = [
+  { href: "/jobs", label: "Jobs" },
   { href: "/candidates", label: "Candidates" },
   { href: "/partners", label: "Hiring partners" },
   { href: "/people", label: "People" },
