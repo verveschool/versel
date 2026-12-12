@@ -5,14 +5,19 @@ import { ShareRole } from "@/components/share-role";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 export const dynamic = "force-dynamic";
-type Props = { params: Promise<{ slug: string }> };
+type Props = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ slug: string }>;
+};
 async function getRole({ params }: Props) {
   const { slug } = await params;
   return jobs.find((j) => j.slug === slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
   const j = await getRole(props);
-  const title = j.title + " at " + j.company;
+  const title = j.guide
+    ? j.title + " | Role guide"
+    : j.title + " at " + j.company;
   const url = "/jobs/" + j.slug;
   return {
     title,
@@ -20,71 +25,118 @@ export async function generateMetadata(props: Props) {
     alternates: { canonical: url },
     openGraph: { title, url, description: j.summary },
     twitter: { title, description: j.summary },
-    robots: { index: !!j.published && status(j) === "Open" },
+    robots: { index: !!j.guide || (!!j.published && status(j) === "Open") },
   };
 }
 export default async function Description(props: Props) {
   const j = await getRole(props),
     state = status(j);
+  const filters = new URLSearchParams();
+  const query = await props.searchParams;
+  for (const key of ["q", "fresh", "saved", "city", "field"]) {
+    const value = query[key];
+    if (typeof value === "string" && value) filters.set(key, value);
+  }
+
   return (
     <>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="editorial-wrap jd">
-        <Link className="editorial-arrow" href="/jobs">
-          ← All jobs
+        <Link
+          className="editorial-arrow"
+          href={filters.size ? "/jobs?" + filters : "/jobs"}
+        >
+          ← {filters.size ? "Back to results" : "All jobs"}
         </Link>
-        <p className="employer">{j.company}</p>
+        <p className="employer">
+          {j.company}
+          {j.guide && " · Role guide"}
+        </p>
         <h1>{j.title}</h1>
         <p>{j.summary}</p>
-        <div className="facts">
-          {[
-            ["Location", j.city],
-            ["Experience", j.experience],
-            ["Schedule", j.schedule],
-            [
-              "Compensation",
-              j.pay ||
-                (!j.published
-                  ? "Example only"
-                  : "Ask a scout for the current range."),
-            ],
-          ].map(([k, v]) => (
-            <div key={k}>
-              <small>{k}</small>
-              {v}
-            </div>
-          ))}
-        </div>
+        {!j.guide && (
+          <div className="facts">
+            {[
+              ["Location", j.city],
+              ["Experience", j.experience],
+              ["Schedule", j.schedule],
+              [
+                "Compensation",
+                j.pay ||
+                  (!j.published
+                    ? "Example only"
+                    : "Ask a scout for the current range."),
+              ],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <small>{k}</small>
+                {v}
+              </div>
+            ))}
+          </div>
+        )}
         {state === "Check availability" && (
           <p className="jobsnote">
             Current openings and terms need confirmation. Ask a scout before
             applying.
           </p>
         )}
-        <div className="editorial-actions">
-          {!j.published ? (
-            <Link className="editorial-button" href="/candidates">
-              Find similar roles
-            </Link>
-          ) : state === "Closed" ? (
-            <strong>Applications closed</strong>
-          ) : (
-            <a className="editorial-button" href={enquiry(j)}>
-              {state === "Open" ? "Apply" : "Check availability"} on WhatsApp
-            </a>
-          )}
-          <ShareRole />
-        </div>
-        {[j.work, j.requirements].map((lines, i) => (
-          <section key={i}>
-            <h2>{i ? "What you’ll need" : "What you’ll do"}</h2>
+        <section>
+          <h2>What you’ll do</h2>
+          <ul>
+            {j.work.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </section>
+        {j.learning && (
+          <section>
+            <h2>How you’ll learn</h2>
+            {j.learning.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </section>
+        )}
+        {j.requirements.length > 0 && (
+          <section>
+            <h2>What you’ll need</h2>
             <ul>
-              {lines.map((line) => (
+              {j.requirements.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
           </section>
-        ))}
+        )}
+        {j.practice && (
+          <section className="practice">
+            <h2>Try an interview question</h2>
+            <p>{j.practice}</p>
+          </section>
+        )}
+        <section>
+          <h2>{j.guide ? "Interested in this role?" : "Next steps"}</h2>
+          {j.guide && (
+            <p>
+              Ask a scout about employers, locations and pay. You can edit the
+              WhatsApp message before sending it.
+            </p>
+          )}
+          <div className="editorial-actions">
+            {state === "Closed" ? (
+              <strong>Applications closed</strong>
+            ) : (
+              <a className="editorial-button" href={enquiry(j)}>
+                {j.guide
+                  ? "Ask about openings"
+                  : state === "Open"
+                    ? "Apply on WhatsApp"
+                    : "Check availability"}{" "}
+                ↗
+              </a>
+            )}
+            <ShareRole guide={j.guide} />
+          </div>
+        </section>
         <div className="editorial-actions">
           <Link className="editorial-arrow" href="/candidates#after-applying">
             How applications work →

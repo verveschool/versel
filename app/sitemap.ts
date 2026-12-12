@@ -78,7 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl("/jobs") },
     ...jobs
-      .filter((j) => j.published && status(j) === "Open")
+      .filter((j) => j.guide || (j.published && status(j) === "Open"))
       .map((j) => ({ url: absoluteUrl("/jobs/" + j.slug) })),
     ...staticRoutes,
     ...essayRoutes,

@@ -53,9 +53,7 @@ export default function Home() {
         {jobs.length > 0 && (
           <section className="featured">
             <div className="count">
-              <h2>
-                {jobs[0].published ? "Job descriptions" : "Example roles"}
-              </h2>
+              <h2>Explore roles</h2>
               <Link className="editorial-arrow" href="/jobs">
                 View all {jobs.length} →
               </Link>
@@ -64,7 +62,7 @@ export default function Home() {
               <Link key={j.slug} href={"/jobs/" + j.slug}>
                 <span>{j.company}</span>
                 <strong>{j.title}</strong>
-                <small>{j.city}</small>
+                <small>{j.guide ? j.experience : j.city}</small>
                 <span aria-hidden="true">›</span>
               </Link>
             ))}

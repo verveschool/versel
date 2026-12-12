@@ -6,7 +6,8 @@ import { Suspense } from "react";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Jobs",
-  description: "Search role descriptions by company, city or experience.",
+  description:
+    "Explore the day-to-day work, skills and interview questions for customer-facing roles.",
   alternates: { canonical: "/jobs" },
 };
 export default function Jobs() {
@@ -20,9 +21,8 @@ export default function Jobs() {
       >
         <h1>Explore jobs.</h1>
         <p>
-          {jobs.length && !jobs[0].published
-            ? "These examples show how the directory works. They aren’t open vacancies."
-            : "Find a role by company, location or skill."}
+          See what each role involves and how to prepare. Ask a scout about
+          current openings.
         </p>
         <Suspense fallback={<p>Loading roles…</p>}>
           <Directory

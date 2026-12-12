@@ -2,9 +2,15 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { Job } from "@/lib/jobs";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
   const params = useSearchParams();
+  const search = useRef<HTMLInputElement>(null);
+  const fields = params.get("field") || "";
+  const categories = Array.from(
+    new Set(roles.filter((j) => j.guide).map((j) => j.company)),
+  ).sort();
+
   const [q, setQuery] = useState(params.get("q") || "");
   useEffect(() => {
     const sync = () =>
@@ -15,6 +21,7 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
   const city = params.get("city") || "",
     fresh = params.has("fresh"),
     saved = params.has("saved");
+  const [ready, markReady] = useState(false);
   const [ids, set] = useState<string[]>([]);
   const [notice, msg] = useState("");
   useEffect(() => {
@@ -23,6 +30,8 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
       if (Array.isArray(a)) set(a);
     } catch {
       msg("Saved roles are unavailable in this browser.");
+    } finally {
+      markReady(true);
     }
   }, []);
   function toggle(id: string) {
@@ -30,19 +39,20 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
     set(next);
     try {
       localStorage.setItem("vs-roles", JSON.stringify(next));
-      msg("");
+      msg(next.includes(id) ? "Role saved." : "Role removed from saved.");
     } catch {
       msg("Saved only until you leave this page.");
     }
   }
   function change(key: string, value: string) {
+    msg("");
     const p = new URLSearchParams(window.location.search);
     if (value) p.set(key, value);
     else p.delete(key);
     window.history.replaceState(null, "", p.size ? "/jobs?" + p : "/jobs");
   }
   const cities = Array.from(
-    new Set(roles.flatMap((j) => j.city.split(" · "))),
+    new Set(roles.flatMap((j) => j.city.split(" · ")).filter(Boolean)),
   ).sort();
   const normal = (s: string) =>
     s
@@ -53,6 +63,7 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
       .replaceAll("counselor", "counsellor");
   const list = roles.filter(
     (j) =>
+      (!fields || (j.guide && j.company === fields)) &&
       (!city || j.city.split(" · ").includes(city)) &&
       (!fresh || j.fresh) &&
       (!saved || ids.includes(j.slug)) &&
@@ -66,6 +77,8 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
               j.city,
               j.summary,
               ...j.work,
+              ...(j.learning || []),
+              j.experience,
               ...j.requirements,
             ].join(" "),
           ).includes(w),
@@ -84,23 +97,37 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
         <input
           type="search"
           aria-label="Search roles"
-          placeholder="Search jobs or companies"
+          ref={search}
+          placeholder="Search roles or skills"
           value={q}
           onChange={(e) => {
             setQuery(e.target.value);
             change("q", e.target.value);
           }}
         />
-        <select
-          aria-label="Location"
-          value={city}
-          onChange={(e) => change("city", e.target.value)}
-        >
-          <option value="">All locations</option>
-          {cities.map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
+        {cities.length === 0 ? (
+          <select
+            aria-label="Field"
+            value={fields}
+            onChange={(e) => change("field", e.target.value)}
+          >
+            <option value="">All fields</option>
+            {categories.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        ) : (
+          <select
+            aria-label="Location"
+            value={city}
+            onChange={(e) => change("city", e.target.value)}
+          >
+            <option value="">All locations</option>
+            {cities.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        )}
         <button
           aria-pressed={fresh}
           onClick={() => change("fresh", fresh ? "" : "1")}
@@ -121,6 +148,8 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
         {params.size > 0 && (
           <button
             onClick={() => {
+              search.current?.focus();
+              msg("");
               setQuery("");
               window.history.replaceState(null, "", "/jobs");
             }}
@@ -129,28 +158,40 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
           </button>
         )}
       </div>
-      {!list.length && (
-        <p>
-          {saved
-            ? "No saved roles match this view."
-            : "No matches. Try another company or city."}
-        </p>
+      {saved && !ready ? (
+        <p>Loading saved roles…</p>
+      ) : (
+        !list.length && (
+          <p>
+            {saved
+              ? "No saved roles here. Clear filters and use the bookmark beside a role to save it."
+              : "No matches. Try a different skill or clear the filters."}
+          </p>
+        )
       )}
       {list.map((j) => (
         <div key={j.slug} className="jobrow">
-          <Link href={"/jobs/" + j.slug}>
+          <Link
+            href={
+              "/jobs/" + j.slug + (params.size ? "?" + params.toString() : "")
+            }
+          >
             <div>
               <small>{j.company}</small>
               <h2>{j.title}</h2>
             </div>
-            <div>
-              {j.city}
-              <small>{j.experience}</small>
-            </div>
-            <small>{j.state}</small>
+            {j.guide ? (
+              <p>{j.experience}</p>
+            ) : (
+              <div>
+                {j.city}
+                <small>{j.experience}</small>
+              </div>
+            )}
+            {!j.guide && <small>{j.state}</small>}
           </Link>
           <button
-            aria-label={"Save " + j.title + " at " + j.company}
+            aria-label={"Save " + j.title + (j.guide ? "" : " at " + j.company)}
             aria-pressed={ids.includes(j.slug)}
             onClick={() => toggle(j.slug)}
           >
@@ -171,10 +212,7 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
           </button>
         </div>
       ))}
-      <p className="jobsnote">
-        Saved roles stay in this browser. For roles marked “Check availability”,
-        ask a scout if the employer is hiring.
-      </p>
+      <p className="jobsnote">Saved roles stay in this browser.</p>
     </>
   );
 }

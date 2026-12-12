@@ -1,5 +1,7 @@
-// Review-only data is excluded from production routes until approved.
 export type Job = {
+  guide?: boolean;
+  practice?: string;
+  learning?: string[];
   slug: string;
   company: string;
   title: string;
@@ -17,110 +19,141 @@ export type Job = {
 };
 // Only add employer-approved public content to this repository.
 const catalogue: Job[] = [];
-const examples: Job[] = [
-  {
-    slug: "example-sales",
-    title: "Business Development Associate",
-    company: "Software · Example",
-    city: "Gurugram",
-    experience: "0–2 years",
-    fresh: true,
-    schedule: "Weekdays · Office",
-    summary:
-      "Help small businesses decide whether a software subscription is right for their team.",
-    work: [
-      "Call business owners who requested a trial and learn how they currently handle orders.",
-      "Demonstrate the features that solve their problem and agree on a next step.",
-      "Keep customer notes up to date and hand new accounts to the onboarding team.",
+
+function guide(
+  slug: string,
+  company: string,
+  title: string,
+  fresh: boolean,
+  summary: string,
+  work: string[],
+  learning: string[],
+  practice: string,
+): Job {
+  return {
+    slug,
+    company,
+    title,
+    fresh,
+    summary,
+    work,
+    learning,
+    practice,
+    guide: true,
+    published: true,
+    city: "",
+    schedule: "",
+    experience: fresh ? "Entry level" : "Prior experience helpful",
+    requirements: [],
+  };
+}
+const guides = [
+  guide(
+    "business-development-associate",
+    "Sales",
+    "Business Development Associate",
+    true,
+    "Your first job on a call is to find out why someone got in touch. Their answer tells you whether to offer a demo, agree on a later call or leave it there.",
+    [
+      "Speak to people who have shown interest. Ask what they use today and what they want to change.",
+      "Show the part of the product that solves their problem. Explain the cost and answer questions.",
+      "Record what you heard, the decision and the next step. Review which conversations turned into sales.",
     ],
-    requirements: [
-      "Comfort leading a phone conversation and explaining pricing.",
-      "Basic spreadsheet skills. Training is provided on the sales tools.",
+    [
+      "Practise discovery by asking one open question at a time. After each call, write the customer’s goal in a sentence using their words.",
+      "Build judgement by comparing two calls with different outcomes. Look for the moment the buyer became interested or hesitant and try a different question next time.",
     ],
-  },
-  {
-    slug: "example-support",
-    title: "Customer Support Specialist",
-    company: "Retail · Example",
-    city: "Bengaluru",
-    experience: "1+ year",
-    schedule: "Full-time · Rotating shifts",
-    summary: "Resolve delivery and returns questions for online shoppers.",
-    work: [
-      "Trace delayed parcels with delivery partners and keep customers updated.",
-      "Review refund requests against the returns policy.",
-      "Report recurring issues to the warehouse team.",
+    "A prospect says “It’s too expensive.” What would you ask before talking about a discount?",
+  ),
+  guide(
+    "admissions-counsellor",
+    "Education",
+    "Admissions Counsellor",
+    true,
+    "Help a student decide whether a course fits their goals, budget and available time. Sometimes the best advice is to wait.",
+    [
+      "Ask what the student hopes to do after the course and how much time they can commit each week.",
+      "Compare the syllabus, prerequisites, costs and deadlines with the student and their family.",
+      "Check application documents and explain what happens after submission.",
     ],
-    requirements: [
-      "A year of customer service experience.",
-      "Clear writing and experience with a ticketing system.",
+    [
+      "Learn to read a syllabus from a student’s perspective. Take one module and explain the skill it teaches in plain language.",
+      "Practise discussing trade-offs by comparing two courses for the same learner. Separate verified outcomes from possibilities.",
     ],
-  },
-  {
-    slug: "example-admissions",
-    title: "Admissions Counsellor",
-    company: "Education · Example",
-    city: "Pune",
-    experience: "Freshers welcome",
-    fresh: true,
-    schedule: "Tuesday to Saturday · Office",
-    summary: "Guide applicants from their first course enquiry to enrolment.",
-    work: [
-      "Discuss study goals and compare courses with applicants.",
-      "Explain fees and deadlines to families.",
-      "Review applications for missing documents before submission.",
+    "A working student has six hours a week. The course requires ten. How would you help them decide?",
+  ),
+  guide(
+    "customer-support-specialist",
+    "Support",
+    "Customer Support Specialist",
+    true,
+    "When a customer reports a problem, you own the conversation until they know what happened and what comes next.",
+    [
+      "Read the conversation history before asking the customer to repeat anything.",
+      "Reproduce the issue or trace the order. Solve what you can and pass the rest to the right team with evidence.",
+      "Give the customer a time for the next update and check that the fix worked.",
     ],
-    requirements: [
-      "Ability to explain courses to students and families.",
-      "Attention to detail when reviewing records.",
+    [
+      "Develop troubleshooting skills by changing one thing at a time and recording the result.",
+      "Build clarity by rewriting a technical explanation as three short steps. Try following them yourself before sending.",
     ],
-  },
-  {
-    slug: "example-account",
-    title: "Account Manager",
-    company: "Software · Example",
-    city: "Gurugram",
-    experience: "2+ years",
-    schedule: "Weekdays · Hybrid",
-    summary: "Help existing customers get more from their subscription.",
-    work: [
-      "Review usage with team leads and plan training sessions.",
-      "Coordinate technical support and follow up on unresolved issues.",
-      "Prepare renewal proposals and discuss them with customers.",
+    "A payment went through twice and the refund is pending. Write the first message you’d send.",
+  ),
+  guide(
+    "customer-success-manager",
+    "Customer success",
+    "Customer Success Manager",
+    false,
+    "Help customers get the result they signed up for. The work begins after the sale and continues through renewal.",
+    [
+      "Agree on a first milestone with a new customer and show their team how to reach it.",
+      "Spot drops in usage and ask what changed before proposing a solution.",
+      "Review progress with the buyer and discuss what they need for the next term.",
     ],
-    requirements: [
-      "Two years managing business accounts.",
-      "Experience presenting usage data to clients.",
+    [
+      "Learn to interpret usage data by pairing one metric with a customer conversation. Check whether the two tell the same story.",
+      "Practise running a review by turning a month of activity into one result, one obstacle and a decision.",
     ],
-  },
-  {
-    slug: "example-coordinator",
-    title: "Operations Coordinator",
-    company: "Logistics · Example",
-    city: "Chennai",
-    experience: "Freshers welcome",
-    fresh: true,
-    schedule: "Full-time · Office",
-    summary: "Coordinate the daily movement of parcels between two local hubs.",
-    work: [
-      "Prepare dispatch lists and verify pickup times.",
-      "Investigate missing scans and record handovers.",
-      "Share a daily summary with the shift lead.",
+    "Your biggest account has stopped using a key feature. Which two things would you check before calling?",
+  ),
+  guide(
+    "inside-sales",
+    "Sales",
+    "Inside Sales Executive",
+    false,
+    "Take a buyer from a first serious conversation to a decision over phone, video and email.",
+    [
+      "Confirm the buyer’s priorities, budget and decision process.",
+      "Run a demonstration around a real task and prepare a written proposal.",
+      "Track outstanding questions, forecast deals and hand new customers over to the delivery team.",
     ],
-    requirements: [
-      "Confidence using spreadsheets and checking counts.",
-      "Ability to coordinate with several teams by phone.",
+    [
+      "Develop negotiation skills by listing what each side values before discussing price. Test whether timing or scope matters more.",
+      "Improve forecasts by comparing expected close dates with actual decisions. Identify the evidence that was missing.",
     ],
-  },
+    "A buyer wants a lower price and a faster start. What can you offer without making a promise you can’t keep?",
+  ),
+  guide(
+    "sales-development-representative",
+    "Sales",
+    "Sales Development Representative",
+    true,
+    "Find businesses with a problem your team can solve and start a conversation with the right person.",
+    [
+      "Research a small group of accounts and identify who owns the problem.",
+      "Write a short introduction linked to something specific about each business.",
+      "Check interest and timing, arrange a meeting and brief the person taking the next call.",
+    ],
+    [
+      "Learn to research an account by turning a public announcement into a question about a business need.",
+      "Practise writing by testing two opening lines and comparing the quality of replies. Keep a record of what prompted a conversation.",
+    ],
+    "A company has opened a second office. Write a two-line message asking how they plan to train the new team.",
+  ),
 ];
-const review =
-  process.env.VERCEL_ENV === "preview" ||
-  process.env.NODE_ENV === "development" ||
-  (process.env.LOCAL_JD_REVIEW === "1" && !process.env.VERCEL);
-const approved = catalogue.filter((j) => j.published);
-export const jobs = review && !approved.length ? examples : approved;
+export const jobs = [...catalogue.filter((j) => j.published), ...guides];
 export function status(job: Job) {
-  if (!job.published) return "Example role";
+  if (job.guide) return "Role guide";
   if (job.closed) return "Closed";
   if (!job.openThrough) return "Check availability";
   return Date.parse(job.openThrough + "T23:59:59+05:30") >= Date.now()
@@ -128,6 +161,15 @@ export function status(job: Job) {
     : "Closed";
 }
 export function enquiry(job: Job) {
+  if (job.guide)
+    return (
+      "https://wa.me/917042873035?text=" +
+      encodeURIComponent(
+        "Hi Verveschool, are there any openings for the role of " +
+          job.title +
+          "?\n\nCity:\nExperience:",
+      )
+    );
   return (
     "https://wa.me/917042873035?text=" +
     encodeURIComponent(

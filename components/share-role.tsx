@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-export function ShareRole() {
-  const [label, set] = useState("Copy JD link");
+export function ShareRole({ guide }: { guide?: boolean }) {
+  const initial = guide ? "Copy role link" : "Copy JD link";
+  const [label, set] = useState(initial);
   const [url, show] = useState("");
   return (
     <>
@@ -12,8 +13,9 @@ export function ShareRole() {
           const link = location.origin + location.pathname;
           try {
             await navigator.clipboard.writeText(link);
+            show("");
             set("Link copied");
-            setTimeout(() => set("Copy JD link"), 2200);
+            setTimeout(() => set(initial), 2200);
           } catch {
             show(link);
           }
@@ -24,7 +26,7 @@ export function ShareRole() {
       {url && (
         <input
           readOnly
-          aria-label="JD link"
+          aria-label="Role link"
           value={url}
           onFocus={(e) => e.target.select()}
         />
