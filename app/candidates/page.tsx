@@ -12,14 +12,14 @@ export const metadata: Metadata = {
     url: "/candidates",
     description:
       "Prepare for interviews and share your profile with a Verveschool scout.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Find your next role",
     description:
       "Prepare for interviews and share your profile with a Verveschool scout.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
   alternates: { canonical: "/candidates" },
 };
@@ -126,7 +126,7 @@ export default function CandidatesPage() {
             ))}
           </ol>
           <p className="support-note">
-            Need to correct something? <a href="/contact">Send us a message.</a>
+            Need to correct something? <a href="/contact">Request a call.</a>
           </p>
         </section>
         <section id="faq" className="editorial-band white-band">
@@ -162,7 +162,7 @@ export default function CandidatesPage() {
             <h2>Share your profile</h2>
             <div>
               <p>
-                Tell us about your experience and city. A scout will contact you
+                Share your contact details. A scout will contact you
                 if a role fits.
               </p>
               <a className="editorial-button inverse-button" href={applyHref}>

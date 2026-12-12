@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     url: "/people",
     images: [
       {
-        url: "/social.png",
+        url: "/verve-share.jpg",
         width: 1200,
-        height: 600,
+        height: 630,
         alt: "Verveschool",
       },
     ],
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "People | Verveschool",
     description:
       "Meet the Verveschool leadership, talent partners, and industry advisors helping candidates and hiring teams build better sales outcomes.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
 }
 

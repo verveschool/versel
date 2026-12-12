@@ -1130,17 +1130,6 @@ html { scroll-padding-top: 84px; }
 @media(max-width:420px){.opening .editorial-actions{gap:10px}.opening .editorial-actions a{padding:10px 16px;font-size:14px}.rail-track li{width:137px}.rail-track img{height:29px}.home-index{margin-bottom:56px}}
 /* Site directory */
 .foot{background:#151518;border-top:1px solid #303035;color:#bdbdc7;font-size:14px}
-.foot-head,.foot-tail,.foot-tail nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.foot-head{padding:22px 0;border-bottom:1px solid #333339}
-.foot a{display:inline-flex;align-items:center;min-height:44px;gap:6px;transition:color .2s}
-.foot a:hover{color:var(--primary)}
-.foot-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:28px 0}
-.foot-links nav{display:flex;align-items:flex-start;flex-direction:column}
-.foot-links h2{color:#f5f5fa;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:-.01em;margin:0 0 8px}
-.foot-tail{border-top:1px solid #333339;padding:12px 0 22px;font-size:13px;flex-wrap:wrap}
-.foot-tail p{color:inherit;font-size:inherit;margin:0}
-@media(max-width:600px){.foot-links{display:block;padding:6px 0}.foot-links nav{display:block;padding:14px 0;border-bottom:1px solid var(--border)}.foot-links nav:last-child{border-bottom:0}.foot-links nav a{margin-right:18px}.foot-links h2{margin-bottom:0}.foot-tail{gap:2px;flex-direction:column;align-items:start;padding-top:20px}}
-/* Enquiries */
 .contact{max-width:590px;padding:clamp(36px,6vw,80px) 0 90px;min-height:70vh}
 .contact h1{font-size:clamp(36px,5vw,54px);letter-spacing:-.05em;line-height:1.1;text-wrap:balance}
 .contact p{margin:16px 0 24px;color:var(--verve-secondary);font-size:18px;line-height:1.55}
@@ -1156,5 +1145,57 @@ html { scroll-padding-top: 84px; }
 @media(prefers-reduced-motion:reduce){.rail-track li:hover img,.home-index a:hover svg,.editorial-button:active,.editorial-arrow:active{transform:none}}
 .rail-track img[data-brand="Meritshot"]{filter:grayscale(1) invert(1) brightness(1.35)}
 
-.footer-contact{display:flex;flex-wrap:wrap;gap:12px 28px;padding:24px 0;font-style:normal;color:#bdbdc7;border-top:1px solid #303035}.footer-contact a:hover{color:#fff}
-.essays-intro{max-width:720px;padding:44px 0 80px}.essays-title{font-size:clamp(3.5rem,8vw,6.5rem);font-weight:650;letter-spacing:-.06em;line-height:1;margin-bottom:28px}.essays-intro p{max-width:540px;font-size:clamp(18px,2vw,22px);line-height:1.5}@media(max-width:600px){.essays-intro{padding:20px 0 48px}}
+.foot{container-type:inline-size}
+.foot-grid,.foot-links{display:grid;gap:24px}
+.foot-grid{grid-template-columns:minmax(240px,1.3fr) 3fr;padding:48px 0 36px}
+.foot-links{grid-template-columns:repeat(3,1fr)}
+.foot nav,.foot address{display:flex;flex-direction:column;align-items:flex-start}
+.foot address{font-style:normal;line-height:1.55}
+.foot a{display:inline-flex;align-items:center;min-height:42px;transition:color .18s}
+.foot a:hover,.foot a:focus-visible{color:#c9b6ff}
+.foot .editorial-wordmark{font-size:22px;gap:7px;margin-bottom:8px}
+.foot address a:last-child{margin-top:9px;color:#aaaab4}
+.foot address a:last-child:hover{color:white}
+.foot-links h2{display:flex;align-items:center;min-height:42px;margin:0 0 8px;font-size:15px;letter-spacing:-.01em;font-weight:600;color:#f5f5f7}
+.foot-tail,.foot-tail nav{display:flex;flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap}
+.foot-tail{justify-content:space-between;border-top:1px solid #343438;padding:14px 0 24px;color:#aaaab4;font-size:13px}
+.foot-tail p{font:inherit;color:inherit;margin:0}
+@container (max-width:800px){
+.foot-grid{grid-template-columns:1fr;padding:28px 0 24px}
+.foot-links{border-top:1px solid #343438;padding-top:18px}
+.foot a{min-height:44px}
+}
+@container (max-width:540px){
+.foot-links{grid-template-columns:1fr 1fr;gap:14px}
+.foot-links nav:last-child{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:0 18px}
+.foot-links nav:last-child h2{width:100%}
+.foot-links h2{margin:0}
+.foot-tail{flex-direction:column-reverse;align-items:start;gap:8px}
+}
+.callback{position:fixed;inset:0;margin:auto;width:min(460px,94vw);max-height:92dvh;border-radius:26px;border:1px solid #414146;background:#1c1c20;color:white;padding:0;overscroll-behavior:contain;box-shadow:0 28px 90px #0007}
+.callback::backdrop{background:#090911b8;backdrop-filter:blur(9px)}
+body:has(.callback[open]){overflow:hidden}
+.callback .contact{padding:28px clamp(20px,5vw,32px);min-height:0}
+.callback h1{font-size:28px;padding-right:36px}
+.callback .dismiss{position:absolute;top:17px;right:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#303036;cursor:pointer}
+.callback .dismiss:hover{background:#51456e}
+.callback .contact label{margin-top:14px;font-size:14px}
+.callback .contact input:not([hidden],[type=checkbox]){min-height:44px;padding:9px 12px;margin-top:5px}
+.callback .contact p{font-size:16px;margin:10px 0}
+.contact .agree a{color:#cdbdff}
+.callback button[type=submit]{width:100%;margin-top:6px}
+.journal{max-width:740px;padding-block:clamp(44px,6vw,84px) 100px}
+.journal h1{font-size:clamp(46px,6vw,68px);font-weight:620;line-height:1.1;letter-spacing:-.055em}
+.essays-intro p{font-size:clamp(18px,2vw,21px);color:var(--verve-secondary);margin:12px 0 32px}
+.archive-tools{padding-bottom:20px}
+.archive .essay-search-controls :is(input,select){border-radius:14px;background:#242429;color-scheme:dark}
+.results{margin-top:18px;font-size:14px;color:var(--verve-secondary)}
+.stories a{position:relative;display:block;border-bottom:1px solid #36363a;padding:32px 40px 32px 0}
+.stories span{color:#bbb9c5;font-size:14px}
+.stories h2{font-size:clamp(23px,3vw,28px);font-weight:600;letter-spacing:-.033em;line-height:1.2;margin:8px 0 10px;text-wrap:balance;transition:color .2s}
+.stories .lead-story h2{font-size:clamp(30px,4vw,40px)}
+.stories .lead-story span,.stories a:hover h2,.stories a:focus-visible h2{color:#c5b2ff}
+.stories p{color:var(--verve-secondary);font-size:17px;line-height:1.55;max-width:60ch}
+.stories svg{position:absolute;right:4px;top:38px;color:#c5b2ff;transition:transform .2s}
+@media(prefers-reduced-motion:no-preference){.stories a:hover svg{transform:translateX(4px)}}
+@media(max-width:560px){.stories a{padding-right:0}.stories svg{top:32px}.stories span{display:block;padding-right:28px}.stories p{font-size:16px}}

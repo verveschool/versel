@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     url: "/book",
     images: [
       {
-        url: "/social.png",
+        url: "/verve-share.jpg",
         width: 1200,
-        height: 600,
+        height: 630,
         alt: "Verveschool",
       },
     ],
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "Hope Is the Enemy by A. Duggal",
     description:
       "Learn how to move people from no to yes without performing like a desperate salesperson.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
 };
 

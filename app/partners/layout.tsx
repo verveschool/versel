@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     url: "/partners",
     images: [
       {
-        url: "/social.png",
+        url: "/verve-share.jpg",
         width: 1200,
-        height: 600,
+        height: 630,
         alt: "Verveschool",
       },
     ],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Hiring Partners | Verveschool",
     description:
       "See how Verveschool supports hiring partners with workforce planning, talent sourcing, candidate assessment, hiring coordination and continuing employee support.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
 }
 

@@ -62,7 +62,7 @@ export default function Home() {
             ["Essays", "Notes on hiring, sales and running a team.", "/essays"],
             ["Book", "Read Hope Is the Enemy by A. Duggal.", "/book"],
             ["Workspace", "Sign in to manage hiring.", "/workspace"],
-            ["Contact", "Send a question to the team.", "/contact"],
+            ["Contact", "Ask the team to call you.", "/contact"],
           ].map(([label, detail, url]) => (
             <Link key={url} href={url}>
               <div>

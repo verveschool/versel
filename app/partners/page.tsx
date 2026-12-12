@@ -13,15 +13,15 @@ export const metadata: Metadata = {
     title: "Hire with Verveschool",
     url: "/partners",
     description:
-      "Share a hiring brief and discuss the skills your new hire needs on day one.",
-    images: ["/social.png"],
+      "Request a call and discuss the skills your new hire needs on day one.",
+    images: ["/verve-share.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hire with Verveschool",
     description:
-      "Share a hiring brief and discuss the skills your new hire needs on day one.",
-    images: ["/social.png"],
+      "Request a call and discuss the skills your new hire needs on day one.",
+    images: ["/verve-share.jpg"],
   },
   alternates: { canonical: "/partners" },
 };
@@ -70,7 +70,7 @@ export default function PartnersPage() {
           <div className="editorial-wrap manifesto-grid">
             <h2>Ready to hire?</h2>
             <div>
-              <p>Include the location, pay range and number of openings.</p>
+              <p>We’ll call to discuss the role, pay and location.</p>
               <a className="editorial-button inverse-button" href={briefHref}>
                 Share a role
               </a>

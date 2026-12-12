@@ -32,12 +32,12 @@ export async function generateMetadata(props: Props) {
     openGraph: {
       title,
       url,
-      images: [j.guide ? `/share/jobs/${j.slug}` : "/social.png"],
+      images: [j.guide ? `/share/jobs/${j.slug}` : "/verve-share.jpg"],
       description: j.summary,
     },
     twitter: {
       card: "summary_large_image",
-      images: [j.guide ? `/share/jobs/${j.slug}` : "/social.png"],
+      images: [j.guide ? `/share/jobs/${j.slug}` : "/verve-share.jpg"],
       title,
       description: j.summary,
     },

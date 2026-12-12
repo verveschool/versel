@@ -14,14 +14,14 @@ export const metadata = {
     url: "/jobs",
     description:
       "Find a role, practise interview questions and check current openings.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Explore jobs",
     description:
       "Find a role, practise interview questions and check current openings.",
-    images: ["/social.png"],
+    images: ["/verve-share.jpg"],
   },
   alternates: { canonical: "/jobs" },
 };
