@@ -9,6 +9,20 @@ export const metadata: Metadata = {
   title: "Hiring partners",
   description:
     "Define your hiring requirement, find and assess relevant talent, and coordinate interviews with Verveschool.",
+  openGraph: {
+    title: "Hire with Verveschool",
+    url: "/partners",
+    description:
+      "Share a hiring brief and discuss the skills your new hire needs on day one.",
+    images: ["/social.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hire with Verveschool",
+    description:
+      "Share a hiring brief and discuss the skills your new hire needs on day one.",
+    images: ["/social.png"],
+  },
   alternates: { canonical: "/partners" },
 };
 
@@ -27,8 +41,8 @@ export default function PartnersPage() {
           <div>
             <h1>Who are you hiring?</h1>
             <p>
-              Tell us what the person will do. Our scouts find candidates,
-              assess their skills and arrange interviews with your team.
+              What will your new hire need to do on their first Monday? Start
+              there. We’ll use that work to find and assess candidates.
             </p>
             <div className="editorial-actions">
               <a className="editorial-button" href={briefHref}>

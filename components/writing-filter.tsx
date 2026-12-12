@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 interface EssayData {
@@ -21,6 +21,24 @@ interface WritingFilterProps {
 export function WritingFilter({ essays }: WritingFilterProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
+  useEffect(() => {
+    const restore = () => {
+      const p = new URLSearchParams(location.search);
+      setQuery(p.get("q") || "");
+      setCategory(p.get("category") || "");
+    };
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+  function filter(q: string, c: string) {
+    setQuery(q);
+    setCategory(c);
+    const p = new URLSearchParams();
+    if (q) p.set("q", q);
+    if (c) p.set("category", c);
+    history.replaceState(null, "", p.size ? "/essays?" + p : "/essays");
+  }
   const categories = useMemo(
     () => [...new Set(essays.map((essay) => essay.category))].sort(),
     [essays],
@@ -35,7 +53,11 @@ export function WritingFilter({ essays }: WritingFilterProps) {
         (essay.title.toLowerCase().includes(normalizedQuery) ||
           essay.description.toLowerCase().includes(normalizedQuery) ||
           essay.category.toLowerCase().includes(normalizedQuery) ||
-          essay.author.toLowerCase().includes(normalizedQuery))
+          essay.author.toLowerCase().includes(normalizedQuery) ||
+          (Array.isArray(essay.tags) &&
+            essay.tags.some((t) =>
+              String(t).toLowerCase().includes(normalizedQuery),
+            )))
       );
     });
   }, [essays, query, category]);
@@ -52,8 +74,8 @@ export function WritingFilter({ essays }: WritingFilterProps) {
             id="essay-search"
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search essays..."
+            onChange={(event) => filter(event.target.value, category)}
+            placeholder="Search topics or titles"
             className="public-control w-full rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground"
           />
 
@@ -63,7 +85,7 @@ export function WritingFilter({ essays }: WritingFilterProps) {
           <select
             id="essay-category"
             value={category}
-            onChange={(event) => setCategory(event.target.value)}
+            onChange={(event) => filter(query, event.target.value)}
             className="public-control px-4 py-3 text-sm text-foreground"
           >
             <option value="">All categories</option>
@@ -79,7 +101,18 @@ export function WritingFilter({ essays }: WritingFilterProps) {
           aria-live="polite"
           className="mt-3 text-sm text-muted-foreground"
         >
-          Showing {filteredEssays.length} of {essays.length} essays
+          {filteredEssays.length} of {essays.length} essays{" "}
+          {(category || query) && filteredEssays.length > 0 && (
+            <button
+              className="editorial-arrow ml-4"
+              onClick={() => {
+                filter("", "");
+                document.getElementById("essay-search")?.focus();
+              }}
+            >
+              Clear filters
+            </button>
+          )}
         </p>
       </div>
 
@@ -113,8 +146,17 @@ export function WritingFilter({ essays }: WritingFilterProps) {
         </div>
       ) : (
         <div className="rounded-lg border border-border bg-card px-6 py-12 text-center">
-          <p className="text-muted-foreground">No essays match these filters.</p>
-          <button className="upgrade-text-link mt-2" type="button" onClick={() => { setQuery(""); setCategory(""); document.getElementById("essay-search")?.focus(); }}>
+          <p className="text-muted-foreground">
+            No essays match these filters.
+          </p>
+          <button
+            className="upgrade-text-link mt-2"
+            type="button"
+            onClick={() => {
+              filter("", "");
+              document.getElementById("essay-search")?.focus();
+            }}
+          >
             Clear filters
           </button>
         </div>

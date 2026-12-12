@@ -1,4 +1,5 @@
 "use client";
+import { Recent } from "./role-history";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { Job } from "@/lib/jobs";
@@ -6,7 +7,7 @@ import { useEffect, useState, useRef } from "react";
 export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
   const params = useSearchParams();
   const search = useRef<HTMLInputElement>(null);
-  const fields = params.get("field") || "";
+  const fields = roles.some((r) => !r.guide) ? "" : params.get("field") || "";
   const categories = Array.from(
     new Set(roles.filter((j) => j.guide).map((j) => j.company)),
   ).sort();
@@ -18,7 +19,7 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
-  const city = params.get("city") || "",
+  const city = roles.some((r) => !r.guide) ? params.get("city") || "" : "",
     fresh = params.has("fresh"),
     saved = params.has("saved");
   const [ready, markReady] = useState(false);
@@ -28,6 +29,15 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
     try {
       const a = JSON.parse(localStorage.getItem("vs-roles") || "[]");
       if (Array.isArray(a)) set(a);
+      const sync = () => {
+        try {
+          set(JSON.parse(localStorage.getItem("vs-roles") || "[]"));
+        } catch {
+          /* Browser storage can be disabled. */
+        }
+      };
+      window.addEventListener("storage", sync);
+      return () => window.removeEventListener("storage", sync);
     } catch {
       msg("Saved roles are unavailable in this browser.");
     } finally {
@@ -59,6 +69,8 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
       .toLowerCase()
       .replaceAll("bangalore", "bengaluru")
       .replaceAll("gurgaon", "gurugram")
+      .replace(/\bsdr\b/g, "sales development representative")
+      .replace(/\bcsm\b/g, "customer success manager")
       .replace(/\bbda\b/g, "business development associate")
       .replaceAll("counselor", "counsellor");
   const list = roles.filter(
@@ -76,6 +88,9 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
               j.title,
               j.city,
               j.summary,
+              j.profile,
+              j.schedule,
+              j.pay,
               ...j.work,
               ...(j.learning || []),
               j.experience,
@@ -181,14 +196,18 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
               <h2>{j.title}</h2>
             </div>
             {j.guide ? (
-              <p>{j.experience}</p>
+              <p>Role guide · {j.experience}</p>
             ) : (
               <div>
                 {j.city}
                 <small>{j.experience}</small>
               </div>
             )}
-            {!j.guide && <small>{j.state}</small>}
+            {!j.guide && (
+              <small>
+                {j.state} · {j.pay}
+              </small>
+            )}
           </Link>
           <button
             aria-label={"Save " + j.title + (j.guide ? "" : " at " + j.company)}
@@ -212,7 +231,10 @@ export function Directory({ roles }: { roles: (Job & { state: string })[] }) {
           </button>
         </div>
       ))}
-      <p className="jobsnote">Saved roles stay in this browser.</p>
+      <p className="jobsnote">
+        Saved roles and recent views stay in this browser.
+      </p>
+      {!params.size && <Recent roles={roles} />}
     </>
   );
 }

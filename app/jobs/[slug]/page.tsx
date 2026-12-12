@@ -1,4 +1,6 @@
-import { jobs, status, enquiry } from "@/lib/jobs";
+import { openings } from "@/lib/openings";
+import { RoleActions } from "@/components/role-history";
+import { jobs, status, enquiry, paths } from "@/lib/jobs";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ShareRole } from "@/components/share-role";
@@ -11,7 +13,11 @@ type Props = {
 };
 async function getRole({ params }: Props) {
   const { slug } = await params;
-  return jobs.find((j) => j.slug === slug) ?? notFound();
+  if (!slug.startsWith("opening-"))
+    return jobs.find((j) => j.slug === slug) ?? notFound();
+  const { roles, offline } = await openings();
+  if (offline) throw Error("Listings temporarily unavailable");
+  return roles.find((j) => j.slug === slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
   const j = await getRole(props);
@@ -23,14 +29,25 @@ export async function generateMetadata(props: Props) {
     title,
     description: j.summary,
     alternates: { canonical: url },
-    openGraph: { title, url, description: j.summary },
-    twitter: { title, description: j.summary },
+    openGraph: {
+      title,
+      url,
+      images: [j.guide ? `/share/jobs/${j.slug}` : "/social.png"],
+      description: j.summary,
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [j.guide ? `/share/jobs/${j.slug}` : "/social.png"],
+      title,
+      description: j.summary,
+    },
     robots: { index: !!j.guide || (!!j.published && status(j) === "Open") },
   };
 }
 export default async function Description(props: Props) {
   const j = await getRole(props),
     state = status(j);
+  const path = paths[j.slug];
   const filters = new URLSearchParams();
   const query = await props.searchParams;
   for (const key of ["q", "fresh", "saved", "city", "field"]) {
@@ -54,12 +71,23 @@ export default async function Description(props: Props) {
         </p>
         <h1>{j.title}</h1>
         <p>{j.summary}</p>
+        <div className="editorial-actions">
+          <RoleActions slug={j.slug} />
+          <ShareRole guide={j.guide} />
+        </div>
+        {j.profile && (
+          <section>
+            <h2>About {j.company}</h2>
+            <p>{j.profile}</p>
+          </section>
+        )}
         {!j.guide && (
           <div className="facts">
             {[
               ["Location", j.city],
               ["Experience", j.experience],
               ["Schedule", j.schedule],
+              ["Apply by", j.openThrough],
               [
                 "Compensation",
                 j.pay ||
@@ -107,10 +135,22 @@ export default async function Description(props: Props) {
             </ul>
           </section>
         )}
+        {path && (
+          <section>
+            <h2>Where this can lead</h2>
+            <p>{path.next}</p>
+          </section>
+        )}
         {j.practice && (
           <section className="practice">
             <h2>Try an interview question</h2>
             <p>{j.practice}</p>
+            {path && (
+              <details>
+                <summary>How to approach it</summary>
+                <p>{path.tip}</p>
+              </details>
+            )}
           </section>
         )}
         <section>
@@ -134,7 +174,6 @@ export default async function Description(props: Props) {
                 ↗
               </a>
             )}
-            <ShareRole guide={j.guide} />
           </div>
         </section>
         <div className="editorial-actions">
@@ -145,6 +184,17 @@ export default async function Description(props: Props) {
             Privacy
           </Link>
         </div>
+        {path && (
+          <section>
+            <h2>Related roles</h2>
+            {path.related.map((slug) => (
+              <Link className="row-link" href={"/jobs/" + slug} key={slug}>
+                {jobs.find((j) => j.slug === slug)?.title}
+                <span>→</span>
+              </Link>
+            ))}
+          </section>
+        )}
       </main>
       <SiteFooter />
     </>

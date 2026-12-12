@@ -4,7 +4,7 @@ description: "The first message isn't there to explain; it's there to get a repl
 date: "2026-06-25"
 category: "Sales"
 author: "A. Duggal"
-tags: {"sales", "outreach"}
+tags: ["sales", "outreach"]
 ---
 
 Most cold outreach fails before it's even read.

@@ -4,12 +4,11 @@ The opening pairs the existing sculpture with a compact introduction and two des
 
 ## Maintaining jobs
 
-Edit the catalogue in lib/jobs.ts. Keep the slug stable so a shared URL continues to work. Add a new record for each distinct job description. Use the exact city separator “ · ” for multi-city listings. Include only candidate-facing facts and omit private screening instructions. Check pay, schedule and eligibility with the employer.
+On the Executive view in Workspace, open Requirements and expand Website openings. Create a listing with approved public wording. Use “ · ” between cities for multi-city listings. Saving creates an unpublished draft. Review the text, confirm employer approval and publish. Editing a live listing takes it offline until you publish again.
 
-- Six evergreen guides describe common roles, practice methods and interview prompts. They do not advertise vacancies. Guide enquiries ask about openings.
-- Add only employer-approved postings to the public catalogue. Set published to true for public listings. The field selector switches to locations when city-specific listings exist.
-- For a confirmed vacancy set openThrough to the last application date in YYYY-MM-DD format. It closes at the end of that day in India. Set closed to true for an early closure. Closed links still resolve with applications disabled.
-- Rebuild after editing the catalogue. Check the job URL, search filters, mobile view and WhatsApp draft. Saved slugs live in the visitor’s browser.
+The website reads only published records from the Workspace public feed. The deadline includes the final day in India. Pause or close removes the listing from the directory and sitemap on the next request. Reopening retains the same URL. Expired listings need a new date. The directory remains usable if the feed fails.
+
+Six evergreen guides describe common roles and interview practice. These stay separate from employer listings. Role saves, recently viewed roles and book bookmarks use browser storage. Copying a guide link omits search filters.
 
 ## Design references
 

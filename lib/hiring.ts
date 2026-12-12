@@ -105,7 +105,7 @@ export const hiringStages = [
   {
     title: "Define the role",
     description:
-      "We agree on responsibilities, required capabilities and what success in the role looks like before the search begins.",
+      "Tell us about a typical day, the targets and what you teach new hires. We agree on the skills candidates need on day one.",
     activities: [
       "Role Definition",
       "Hiring Requirements",
@@ -113,15 +113,15 @@ export const hiringStages = [
     ],
   },
   {
-    title: "Find relevant people",
+    title: "Speak to candidates",
     description:
-      "Our scouts identify relevant talent, reach out directly and understand each candidate’s experience and expectations.",
+      "Our scouts reach out to people who could do the work. We discuss the hours, pay and location before making an introduction.",
     activities: ["Targeted Search", "Direct Outreach", "Candidate Engagement"],
   },
   {
     title: "Assess for the work",
     description:
-      "AI screening comes first, followed by human assessment of communication, expectations and fit for the role.",
+      "After initial AI screening, a scout assesses how candidates listen, explain a decision and respond to feedback.",
     activities: ["AI Screening", "Human Assessment", "Role Alignment"],
   },
   {
@@ -137,7 +137,7 @@ export const hiringStages = [
   {
     title: "Support the transition",
     description:
-      "We check in after joining, helping employees navigate the transition into their new role.",
+      "After joining, we ask how the work compares with what the candidate expected and where they need help.",
     activities: [
       "Employee Check-ins",
       "Transition Support",

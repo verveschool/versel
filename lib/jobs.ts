@@ -1,5 +1,6 @@
 export type Job = {
   guide?: boolean;
+  profile?: string;
   practice?: string;
   learning?: string[];
   slug: string;
@@ -186,3 +187,39 @@ export function enquiry(job: Job) {
     )
   );
 }
+
+export const paths: Record<
+  string,
+  { next: string; related: string[]; tip: string }
+> = {
+  "business-development-associate": {
+    next: "Once you can qualify an enquiry and handle objections, try owning the full sale as an inside sales executive. If you prefer finding new buyers, explore sales development.",
+    related: ["inside-sales", "sales-development-representative"],
+    tip: "Ask what the buyer is comparing the price with. A smaller budget and an unclear benefit call for different conversations.",
+  },
+  "admissions-counsellor": {
+    next: "You could move into programme advising or lead a counselling team. Practise reviewing a colleague’s call for accuracy, especially around cost and outcomes.",
+    related: ["customer-success-manager", "business-development-associate"],
+    tip: "Start with the four-hour gap. Explore a lighter course or a later start and check the consequences of missing a class.",
+  },
+  "customer-support-specialist": {
+    next: "Repeated issues are a route into quality assurance. Document one pattern and test a fix. For longer customer relationships, consider customer success.",
+    related: ["customer-success-manager", "admissions-counsellor"],
+    tip: "Acknowledge the second charge, explain what you can verify and give a time for the next update. Avoid promising a refund date you can’t confirm.",
+  },
+  "customer-success-manager": {
+    next: "Managing larger accounts takes experience working with several decision makers. Practise writing a renewal plan that addresses each person’s priorities.",
+    related: ["customer-support-specialist", "inside-sales"],
+    tip: "Check whether the usage drop affects everyone and whether anything changed in the product. Bring a question to the call before offering a remedy.",
+  },
+  "inside-sales": {
+    next: "To move into account management, stay involved through onboarding. Compare what the buyer expected with what they used in the first month.",
+    related: ["business-development-associate", "customer-success-manager"],
+    tip: "Ask which matters more, price or speed. Discuss a smaller first phase and confirm capacity before committing to a date.",
+  },
+  "sales-development-representative": {
+    next: "To move into closing deals, ask to join the meetings you book. Track which introductions progress and practise leading the first part of a demo.",
+    related: ["business-development-associate", "inside-sales"],
+    tip: "Use the new office as a reason to write. Ask one specific question about onboarding and make it easy to answer.",
+  },
+};

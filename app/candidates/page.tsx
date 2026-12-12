@@ -7,6 +7,20 @@ export const metadata: Metadata = {
   title: "Candidates",
   description:
     "Find customer-facing opportunities with Verveschool, from application to employer introduction.",
+  openGraph: {
+    title: "Find your next role",
+    url: "/candidates",
+    description:
+      "Prepare for interviews and share your profile with a Verveschool scout.",
+    images: ["/social.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Find your next role",
+    description:
+      "Prepare for interviews and share your profile with a Verveschool scout.",
+    images: ["/social.png"],
+  },
   alternates: { canonical: "/candidates" },
 };
 
@@ -56,8 +70,8 @@ export default function CandidatesPage() {
           <div>
             <h1>Find your next role.</h1>
             <p>
-              Explore sales, counselling and customer support roles. We work
-              with freshers and experienced candidates.
+              Choose a role. See what a day on the job looks like and try a
+              question you might hear in an interview.
             </p>
             <div className="editorial-actions">
               <Link className="editorial-button" href="/jobs">
@@ -87,7 +101,7 @@ export default function CandidatesPage() {
         <section className="editorial-band white-band" id="roles">
           <div className="editorial-wrap">
             <h2 className="section-display" id="what-we-value">
-              What we look for
+              How to prepare
             </h2>
             <p id="how-this-works" className="reading-copy">
               Think of a time someone was unhappy with a service. How did you
@@ -95,12 +109,24 @@ export default function CandidatesPage() {
               do differently now?
             </p>
             <p className="reading-copy">
-              That’s what we listen for in a conversation with you. We want to
-              hear how you ask questions, explain a decision in English and
-              respond to feedback. Your example can come from college, a project
-              or a job.
+              Try answering in English. Ask a friend where you lost them. Then
+              tell the story again. We pay attention to what changes between
+              those two attempts.
             </p>
           </div>
+        </section>
+        <section className="editorial-wrap editorial-section">
+          <h2 className="section-display">Before the interview</h2>
+          <p className="reading-copy">
+            Ask your scout what the first month looks like. Check the working
+            days, office location and how much of the pay depends on targets.
+          </p>
+          <Link
+            className="editorial-arrow"
+            href="/essays/hiring-is-about-predicting-growth"
+          >
+            How we think about hiring →
+          </Link>
         </section>
         <section
           id="after-applying"

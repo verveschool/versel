@@ -1,4 +1,5 @@
-import { jobs, status } from "@/lib/jobs";
+import { openings } from "@/lib/openings";
+import { status } from "@/lib/jobs";
 import type { MetadataRoute } from "next";
 
 import { getBookChapterSlugs } from "@/lib/book";
@@ -12,7 +13,8 @@ function absoluteUrl(pathname: string): string {
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { roles: jobs } = await openings();
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: absoluteUrl("/"),
