@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/site-footer";
 import type { Metadata } from "next";
 import { MarkPlace } from "@/components/reading-place";
 import Link from "next/link";
@@ -169,19 +170,20 @@ export default async function BookChapterPage({
             </Link>
           ) : (
             <Link
-              href="https://wa.me/917042873035"
+              href="/contact"
               className="editorial-link group p-6 text-right transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               <p className="mb-3 text-sm font-semibold text-primary">
                 finished →
               </p>
               <h2 className="font-serif text-lg text-foreground transition-colors group-hover:text-primary">
-                Become dangerous
+                Share your thoughts
               </h2>
             </Link>
           )}
         </nav>
       </main>
+      <div className="md:ml-80"><SiteFooter /></div>
     </div>
   );
 }
