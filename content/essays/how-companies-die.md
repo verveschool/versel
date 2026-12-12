@@ -4,7 +4,7 @@ description: "Why companies fail when everything still looks functional."
 date: "2026-06-20"
 category: "Leadership"
 author: "A. Duggal"
-tags: {"leadership", "organizational decay"}
+tags: ["leadership", "organizational decay"]
 ---
 
 The company was still growing.

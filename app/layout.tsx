@@ -1,8 +1,8 @@
-import type React from "react"
-import type { Metadata } from "next"
-import Script from "next/script"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
+import type React from "react";
+import type { Metadata } from "next";
+import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
+import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.verveschool.com"),
@@ -10,14 +10,15 @@ export const metadata: Metadata = {
     default: "Verveschool",
     template: "%s | Verveschool",
   },
-  description: "Verveschool partners with companies and educational institutions on workforce planning, talent identification, candidate assessment, hiring coordination and employee support.",
+  description:
+    "Explore roles in sales, education and customer care. Meet a Verveschool scout or tell us who you’re hiring.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Verveschool",
     description:
-      "Verveschool partners with companies and educational institutions on workforce planning, talent identification, candidate assessment, hiring coordination and employee support.",
+      "Explore roles in sales, education and customer care. Meet a Verveschool scout or tell us who you’re hiring.",
     type: "website",
     url: "/",
     images: [
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Verveschool",
     description:
-      "Verveschool partners with companies and educational institutions on workforce planning, talent identification, candidate assessment, hiring coordination and employee support.",
+      "Explore roles in sales, education and customer care. Meet a Verveschool scout or tell us who you’re hiring.",
     images: ["/social.png"],
   },
   robots: {
@@ -48,13 +49,11 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: "/favicon.png", type: "image/png" },
-    ],
+    icon: [{ url: "/favicon.png", type: "image/png" }],
     shortcut: [{ url: "/favicon.png", type: "image/png" }],
     apple: [{ url: "/favicon.png", type: "image/png" }],
   },
-}
+};
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -75,7 +74,7 @@ const organizationJsonLd = {
     "https://www.linkedin.com/company/verveschool",
     "https://wa.me/917042873035",
   ],
-}
+};
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
@@ -114,12 +113,12 @@ const websiteJsonLd = {
       url: "https://www.verveschool.com/book",
     },
   ],
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="en">
@@ -127,17 +126,21 @@ export default function RootLayout({
         <Script
           id="organization-jsonld"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
         />
         <Script
           id="website-jsonld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        <a className="skip-link" href="#main-content">Skip to content</a>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         {children}
         <Analytics />
       </body>
     </html>
-  )
+  );
 }

@@ -1,9 +1,9 @@
-import type { Metadata } from "next"
-import { getAllWriting } from "@/lib/writing"
+import type { Metadata } from "next";
+import { getAllWriting } from "@/lib/writing";
 
-import { SiteHeader } from "@/components/site-header"
-import { SiteFooter } from "@/components/site-footer"
-import { WritingFilter } from "@/components/writing-filter"
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { WritingFilter } from "@/components/writing-filter";
 
 export const metadata: Metadata = {
   title: "Essays",
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
       "Read Verveschool essays on sales hiring, early-career talent development, and practical operating notes for growth teams.",
     images: ["/social.png"],
   },
-}
+};
 export default function EssaysPage() {
-  const pieces = getAllWriting()
+  const pieces = getAllWriting();
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -48,15 +48,38 @@ export default function EssaysPage() {
               Essays
             </h1>
             <p className="text-lg leading-8 text-muted-foreground">
-              Operating notes for founders, sales leaders, and anyone who wants to think more deeply about hiring, sales, and the work behind them.
+              Who gets better after feedback? What makes a sale fall apart?
+              Notes on hiring, selling and running a team.
             </p>
           </section>
 
-          <WritingFilter essays={pieces} />
+          <WritingFilter
+            essays={pieces.map(
+              ({
+                slug,
+                title,
+                description,
+                date,
+                category,
+                author,
+                tags,
+                readingTime,
+              }) => ({
+                slug,
+                title,
+                description,
+                date,
+                category,
+                author,
+                tags,
+                readingTime,
+              }),
+            )}
+          />
         </div>
       </main>
 
       <SiteFooter />
     </div>
-  )
+  );
 }

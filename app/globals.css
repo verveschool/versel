@@ -1041,3 +1041,44 @@ html { scroll-padding-top: 84px; }
 .people-grid p {align-self:start}
 .footer-top nav {gap:0}
 .footer-top nav .section-label {margin-bottom:10px}
+
+/* Reading and discovery */
+.row-link,.resume {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--border);font-weight:550}
+.row-link span,.resume a,.jd summary,.recent button {color:var(--primary)}
+.row-link:hover,.resume a:hover {color:var(--primary);text-decoration:underline}
+.recent {margin-top:56px}
+.recent h2 {font-size:1.5rem}
+.mark-place {position:fixed;right:16px;top:16px;z-index:25;min-height:44px;padding:8px 16px;color:var(--primary);background:var(--card);font-size:14px;border-radius:24px;cursor:pointer;box-shadow:0 2px 10px #0002}
+.resume {flex-wrap:wrap;gap:8px;margin-top:20px}
+.resume button {font-size:14px;min-height:44px;color:var(--muted-foreground);cursor:pointer}
+.jd summary {display:flex;align-items:center;min-height:48px;cursor:pointer;margin-top:8px;gap:10px}
+.jd summary:after {content:"+";font-size:20px}
+.jd details[open] summary:after {content:"−"}
+.jd details[open] p {margin-top:4px}
+.jd details summary::-webkit-details-marker {display:none}
+.jd .editorial-actions:has(button[aria-pressed]) {flex-direction:row;align-items:center;margin-top:12px}
+.jd .editorial-actions button[aria-pressed=true] {color:var(--foreground)}
+.jd,.directory,.reading {overflow-wrap:anywhere}
+.directory .filters {flex-wrap:wrap}
+.directory .filters input {min-width:min(200px,100%)}
+.essay-search-controls :is(input,select){background:var(--card);font-size:16px;border-radius:12px;border:0;min-height:48px}
+.standard-main:has(.section-kicker) h2 {font-size:1.4rem;letter-spacing:-.025em}
+.standard-main:has(.section-kicker) section:last-child {background:transparent;padding:0}
+.standard-main:has(.section-kicker) a {overflow-wrap:anywhere}
+.book-reading-main nav.reading-column {grid-template-columns:1fr}
+.book-shell .book-sidebar {background:var(--verve-canvas)}
+.book-shell button[aria-controls=book-sidebar] {border-radius:24px;background:var(--card);border:0}
+@media (prefers-reduced-motion:no-preference){
+ .row-link,.jobrow button,.filters button,.editorial-button,.editorial-arrow,.editorial-faq summary span,.mark-place {transition:background-color .16s,color .16s,transform .16s}
+ :is(.editorial-button,.jobrow button,.filters button,.mark-place):active{transform:scale(.97)}
+ @supports (view-transition-name:none){@view-transition {navigation:auto} ::view-transition-old(root),::view-transition-new(root){animation-duration:.14s}}
+}
+@media(max-width:760px){.directory .filters input {min-width:0}.recent .count {flex-wrap:wrap}}
+.people-grid .portrait img {filter:grayscale(1);transition:filter .2s}
+.people-grid article:is(:hover,:focus-within) img {filter:none}
+.people-grid article:focus-within {outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.people-grid article:focus-within a {outline:none}
+/* Keep chapter text out of the fixed reading controls. */
+.book-shell:before {content:"";position:fixed;inset:0 0 auto;height:72px;background:var(--verve-canvas);z-index:19;pointer-events:none}
+@media(min-width:768px){.book-shell:before {left:20rem}}
+@media(max-width:360px){.mark-place {font-size:13px;padding-inline:10px}}

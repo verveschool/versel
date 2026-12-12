@@ -1,19 +1,22 @@
-import type { Metadata } from "next"
-import Link from "next/link"
-import { getAllBookChapters, getBookLanding } from "@/lib/book"
-import { SiteHeader } from "@/components/site-header"
-import { MarkdownRenderer } from "@/lib/markdown"
-import { SiteFooter } from "@/components/site-footer"
+import type { Metadata } from "next";
+import { Resume } from "@/components/reading-place";
+import Link from "next/link";
+import { getAllBookChapters, getBookLanding } from "@/lib/book";
+import { SiteHeader } from "@/components/site-header";
+import { MarkdownRenderer } from "@/lib/markdown";
+import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "Hope Is the Enemy by A. Duggal",
-  description: "Learn how to move people from no to yes without performing like a desperate salesperson.",
+  description:
+    "Learn how to move people from no to yes without performing like a desperate salesperson.",
   alternates: {
     canonical: "/book",
   },
   openGraph: {
-  title: "Hope Is the Enemy by A. Duggal",
-  description: "Learn how to move people from no to yes without performing like a desperate salesperson.",
+    title: "Hope Is the Enemy by A. Duggal",
+    description:
+      "Learn how to move people from no to yes without performing like a desperate salesperson.",
     url: "/book",
     images: [
       {
@@ -26,15 +29,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-  title: "Hope Is the Enemy by A. Duggal",
-  description: "Learn how to move people from no to yes without performing like a desperate salesperson.",
+    title: "Hope Is the Enemy by A. Duggal",
+    description:
+      "Learn how to move people from no to yes without performing like a desperate salesperson.",
     images: ["/social.png"],
   },
-}
+};
 
 export default function BookPage() {
-  const book = getBookLanding()
-  const chapters = getAllBookChapters() || []
+  const book = getBookLanding();
+  const chapters = getAllBookChapters() || [];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -46,12 +50,26 @@ export default function BookPage() {
             {book?.title || "Book"}
           </h1>
           <p className="mb-4 text-sm text-muted-foreground">by {book.author}</p>
-          <p className="mb-8 text-lg leading-8 text-primary">{book?.subtitle}</p>
-          <p className="text-lg leading-8 text-muted-foreground">{book?.description}</p>
+          <p className="mb-8 text-lg leading-8 text-primary">
+            {book?.subtitle}
+          </p>
+          <p className="text-lg leading-8 text-muted-foreground">
+            {book?.description}
+          </p>
+          <Resume
+            chapters={chapters.map(({ slug, title }) => ({ slug, title }))}
+          />
           {chapters[0] && (
-            <Link href={`/book/${chapters[0].slug}`} className="verve-primary upgrade-button mt-6">Start reading</Link>
+            <Link
+              href={`/book/${chapters[0].slug}`}
+              className="verve-primary upgrade-button mt-6"
+            >
+              Start reading
+            </Link>
           )}
-          <div className="mt-12"><MarkdownRenderer content={book.introduction} /></div>
+          <div className="mt-12">
+            <MarkdownRenderer content={book.introduction} />
+          </div>
         </section>
 
         <section className="reading-column mt-12 md:mt-16">
@@ -61,12 +79,14 @@ export default function BookPage() {
 
           <div className="grid gap-4">
             {chapters.map((chapter) => (
-              <Link 
-                key={chapter.slug} 
-                href={`/book/${chapter.slug}`} 
+              <Link
+                key={chapter.slug}
+                href={`/book/${chapter.slug}`}
                 className="editorial-link group px-6 py-8"
               >
-                <p className="mb-3 text-sm font-semibold text-primary">Chapter {chapter.chapterNumber}</p>
+                <p className="mb-3 text-sm font-semibold text-primary">
+                  Chapter {chapter.chapterNumber}
+                </p>
                 <h3 className="mb-4 font-serif text-2xl text-foreground transition-colors group-hover:text-primary">
                   {chapter.title}
                 </h3>
@@ -74,7 +94,9 @@ export default function BookPage() {
                   {chapter.description}
                 </p>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">{chapter.readingTime}</span>
+                  <span className="text-muted-foreground">
+                    {chapter.readingTime}
+                  </span>
                   <span className="text-primary transition group-hover:translate-x-1">
                     Read {"->"}
                   </span>
@@ -83,10 +105,9 @@ export default function BookPage() {
             ))}
           </div>
         </section>
-
       </main>
 
       <SiteFooter />
     </div>
-  )
+  );
 }

@@ -1,79 +1,113 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useEffect, useRef, useState } from "react"
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 type ChapterLink = {
-  slug: string
-  title: string
-  chapterNumber: string
-  readingTime: string
-}
+  slug: string;
+  title: string;
+  chapterNumber: string;
+  readingTime: string;
+};
 
 type BookReaderControlsProps = {
-  chapters: ChapterLink[]
-  activeSlug?: string
-  previousHref?: string
-  nextHref?: string
-}
+  chapters: ChapterLink[];
+  activeSlug?: string;
+  previousHref?: string;
+  nextHref?: string;
+};
 
 export function BookProgressBar() {
-  const [progress, setProgress] = useState(0)
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(scrollable <= 0 ? 0 : Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)))
-    }
+      const article = document.querySelector("main article");
+      const scrollable =
+        Math.min(
+          document.documentElement.scrollHeight,
+          article
+            ? article.getBoundingClientRect().bottom + window.scrollY + 48
+            : Infinity,
+        ) - window.innerHeight;
+      setProgress(
+        scrollable <= 0
+          ? 0
+          : Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)),
+      );
+    };
 
-    updateProgress()
-    window.addEventListener("scroll", updateProgress, { passive: true })
-    window.addEventListener("resize", updateProgress)
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
 
     return () => {
-      window.removeEventListener("scroll", updateProgress)
-      window.removeEventListener("resize", updateProgress)
-    }
-  }, [])
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 h-px bg-border" aria-hidden="true">
-      <div className="h-full bg-primary transition-[width] duration-200 ease-out" style={{ width: `${progress}%` }} />
+    <div
+      className="fixed inset-x-0 top-0 z-[60] h-0.5 bg-border"
+      aria-hidden="true"
+    >
+      <div className="h-full bg-primary " style={{ width: `${progress}%` }} />
     </div>
-  )
+  );
 }
 
-export function BookKeyboardShortcuts({ previousHref, nextHref }: Pick<BookReaderControlsProps, "previousHref" | "nextHref">) {
+export function BookKeyboardShortcuts({
+  previousHref,
+  nextHref,
+}: Pick<BookReaderControlsProps, "previousHref" | "nextHref">) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null
-      const isInteractive = target?.closest("a, button, input, textarea, select, [contenteditable]")
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.defaultPrevented || isInteractive || window.getSelection()?.toString()) return
+      const target = event.target as HTMLElement | null;
+      const isInteractive = target?.closest(
+        "a, button, input, textarea, select, [contenteditable]",
+      );
+      if (
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey ||
+        event.defaultPrevented ||
+        isInteractive ||
+        window.getSelection()?.toString()
+      )
+        return;
 
-      if (event.key === "ArrowLeft" && previousHref) window.location.href = previousHref
-      if (event.key === "ArrowRight" && nextHref) window.location.href = nextHref
-    }
+      if (event.key === "ArrowLeft" && previousHref)
+        window.location.href = previousHref;
+      if (event.key === "ArrowRight" && nextHref)
+        window.location.href = nextHref;
+    };
 
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [previousHref, nextHref])
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previousHref, nextHref]);
 
-  return null
+  return null;
 }
 
-export function BookSidebar({ chapters, activeSlug }: Pick<BookReaderControlsProps, "chapters" | "activeSlug">) {
-  const [open, setOpen] = useState(false)
-  const menuButton = useRef<HTMLButtonElement>(null)
+export function BookSidebar({
+  chapters,
+  activeSlug,
+}: Pick<BookReaderControlsProps, "chapters" | "activeSlug">) {
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   return (
     <div
       onBlur={(event) => {
-        if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+        if (open && !event.currentTarget.contains(event.relatedTarget))
+          setOpen(false);
       }}
       onKeyDown={(event) => {
-        if (event.key !== "Escape" || !open) return
-        setOpen(false)
-        menuButton.current?.focus()
+        if (event.key !== "Escape" || !open) return;
+        setOpen(false);
+        menuButton.current?.focus();
       }}
     >
       <button
@@ -84,7 +118,10 @@ export function BookSidebar({ chapters, activeSlug }: Pick<BookReaderControlsPro
         aria-controls="book-sidebar"
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+        <span
+          className="h-1.5 w-1.5 rounded-full bg-primary"
+          aria-hidden="true"
+        />
         Chapters
       </button>
       <aside
@@ -94,12 +131,15 @@ export function BookSidebar({ chapters, activeSlug }: Pick<BookReaderControlsPro
         }`}
         aria-label="Book chapters"
       >
-        <Link href="/book" className="mb-8 block text-sm text-muted-foreground hover:text-primary">
+        <Link
+          href="/book"
+          className="mb-8 block text-sm text-muted-foreground hover:text-primary"
+        >
           Book overview
         </Link>
-        <nav className="space-y-2 pb-8">
+        <nav className="space-y-2 pb-8" aria-label="Chapters">
           {chapters.map((chapter) => {
-            const active = chapter.slug === activeSlug
+            const active = chapter.slug === activeSlug;
             return (
               <Link
                 key={chapter.slug}
@@ -112,15 +152,28 @@ export function BookSidebar({ chapters, activeSlug }: Pick<BookReaderControlsPro
                 }`}
                 onClick={() => setOpen(false)}
               >
-                <span className="mb-1 block text-xs text-primary">{chapter.chapterNumber}</span>
+                <span className="mb-1 block text-xs text-primary">
+                  {chapter.chapterNumber}
+                </span>
                 <span className="block text-sm leading-5">{chapter.title}</span>
-                <span className="mt-1 block text-xs text-muted-foreground">{chapter.readingTime}</span>
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  {chapter.readingTime}
+                </span>
               </Link>
-            )
+            );
           })}
         </nav>
       </aside>
-      {open ? <div className="fixed inset-0 z-20 bg-black/70 md:hidden" aria-hidden="true" onClick={() => { setOpen(false); menuButton.current?.focus() }} /> : null}
+      {open ? (
+        <div
+          className="fixed inset-0 z-20 bg-black/70 md:hidden"
+          aria-hidden="true"
+          onClick={() => {
+            setOpen(false);
+            menuButton.current?.focus();
+          }}
+        />
+      ) : null}
     </div>
-  )
+  );
 }

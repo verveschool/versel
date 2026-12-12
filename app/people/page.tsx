@@ -204,7 +204,7 @@ function PeopleGroup({ title, people }: { title: string; people: PersonCard[] })
                     src={person.image}
                     alt=""
                     fill
-                    sizes="(max-width: 480px) 44vw, (max-width: 740px) 29vw, (max-width: 992px) 22vw, 190px"
+                    sizes="64px"
                     style={{ objectPosition: person.focalPoint ?? "center" }}
                   />
                 ) : <span aria-hidden="true">{initialsFromName(person.name)}</span>}

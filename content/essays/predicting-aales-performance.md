@@ -4,7 +4,7 @@ description: "Why evidence of initiative predicts sales performance better than 
 date: "2026-04-25"
 category: "Hiring"
 author: "A. Duggal"
-tags: {"hiring", "sales", "initiative"}
+tags: ["hiring", "sales", "initiative"]
 ---
 
 I've reviewed more than 10,000 sales candidates.

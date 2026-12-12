@@ -6,12 +6,23 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" tabIndex={-1} className="yc-container py-20">
-        <h1>Page not found</h1>
-        <p className="mt-4 text-muted-foreground">The address may have changed.</p>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="editorial-wrap directory"
+      >
+        <p className="text-primary">404</p>
+        <h1>We can’t find that page.</h1>
+        <p className="mt-4 text-muted-foreground">
+          The link may have changed or the role may have closed.
+        </p>
         <div className="upgrade-actions">
-          <Link className="verve-primary upgrade-button" href="/">Return home</Link>
-          <Link className="upgrade-text-link" href="/essays">Browse essays</Link>
+          <Link className="verve-primary upgrade-button" href="/jobs">
+            Explore jobs
+          </Link>
+          <Link className="upgrade-text-link" href="/">
+            Back home →
+          </Link>
         </div>
       </main>
       <SiteFooter />

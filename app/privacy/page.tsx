@@ -1,7 +1,7 @@
-import type { Metadata } from "next"
+import type { Metadata } from "next";
 
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -31,9 +31,13 @@ export const metadata: Metadata = {
       "Learn how Verveschool collects, uses, and protects information shared by candidates, hiring partners, and website visitors.",
     images: ["/social.png"],
   },
-}
+};
 
 const sections = [
+  {
+    title: "Saved on this device",
+    body: "Your saved roles, recent role views and book bookmark stay in this browser. You can remove a bookmark, clear recent roles or clear this site’s data in your browser settings.",
+  },
   {
     title: "Information we collect",
     body: "We may collect information you share directly with us, such as your name, contact details, professional background, hiring requirements, messages, and any other information included in email, forms, or WhatsApp conversations.",
@@ -58,7 +62,7 @@ const sections = [
     title: "Policy updates",
     body: "We may update this policy when our website, communications, or services change. The latest version will be posted on this page with the updated date.",
   },
-]
+];
 
 export default function PrivacyPage() {
   return (
@@ -69,27 +73,41 @@ export default function PrivacyPage() {
         <div className="reading-column">
           <section>
             <p className="section-kicker mb-4">Legal</p>
-            <h1 className="max-w-3xl font-semibold text-foreground">Privacy Policy</h1>
+            <h1 className="max-w-3xl font-semibold text-foreground">
+              Privacy Policy
+            </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-              This policy explains how Verveschool handles information from candidates, hiring partners, and website visitors.
+              This policy explains how Verveschool handles information from
+              candidates, hiring partners, and website visitors.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground">Last updated: May 31, 2026</p>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Last updated 12 December 2026
+            </p>
           </section>
 
           <div className="mt-16 space-y-10">
             {sections.map((section) => (
               <section key={section.title}>
-                <h2 className="text-2xl font-semibold text-foreground">{section.title}</h2>
-                <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">{section.body}</p>
+                <h2 className="text-2xl font-semibold text-foreground">
+                  {section.title}
+                </h2>
+                <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">
+                  {section.body}
+                </p>
               </section>
             ))}
           </div>
 
           <section className="mt-12 rounded-lg bg-card p-6">
-            <h2 className="text-2xl font-semibold text-foreground">Contact us</h2>
+            <h2 className="text-2xl font-semibold text-foreground">
+              Contact us
+            </h2>
             <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">
               For privacy questions or requests, contact us at{" "}
-              <a href="mailto:talent@verveschool.com" className="text-primary transition-colors hover:text-foreground">
+              <a
+                href="mailto:talent@verveschool.com"
+                className="text-primary transition-colors hover:text-foreground"
+              >
                 talent@verveschool.com
               </a>
               .
@@ -100,5 +118,5 @@ export default function PrivacyPage() {
 
       <SiteFooter />
     </div>
-  )
+  );
 }

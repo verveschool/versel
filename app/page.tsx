@@ -42,6 +42,7 @@ export default function Home() {
           </div>
           <div className="sculpture">
             <Image
+              unoptimized
               fill
               priority
               src="/brand/match.webp"
@@ -55,7 +56,7 @@ export default function Home() {
             <div className="count">
               <h2>Explore roles</h2>
               <Link className="editorial-arrow" href="/jobs">
-                View all {jobs.length} →
+                View all roles →
               </Link>
             </div>
             {jobs.slice(0, 3).map((j) => (
