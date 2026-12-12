@@ -1155,3 +1155,6 @@ html { scroll-padding-top: 84px; }
 .contact button:disabled{opacity:.65;cursor:progress}
 @media(prefers-reduced-motion:reduce){.rail-track li:hover img,.home-index a:hover svg,.editorial-button:active,.editorial-arrow:active{transform:none}}
 .rail-track img[data-brand="Meritshot"]{filter:grayscale(1) invert(1) brightness(1.35)}
+
+.footer-contact{display:flex;flex-wrap:wrap;gap:12px 28px;padding:24px 0;font-style:normal;color:#bdbdc7;border-top:1px solid #303035}.footer-contact a:hover{color:#fff}
+.essays-intro{max-width:720px;padding:44px 0 80px}.essays-title{font-size:clamp(3.5rem,8vw,6.5rem);font-weight:650;letter-spacing:-.06em;line-height:1;margin-bottom:28px}.essays-intro p{max-width:540px;font-size:clamp(18px,2vw,22px);line-height:1.5}@media(max-width:600px){.essays-intro{padding:20px 0 48px}}

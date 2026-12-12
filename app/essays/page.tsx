@@ -43,8 +43,8 @@ export default function EssaysPage() {
 
       <main id="main-content" tabIndex={-1} className="standard-main">
         <div className="w-full">
-          <section className="mb-16">
-            <h1 className="mb-8 font-serif text-[clamp(1.76rem,1.35rem+1.49vw,2.48rem)] text-foreground">
+          <section className="essays-intro">
+            <h1 className="essays-title">
               Essays
             </h1>
             <p className="text-lg leading-8 text-muted-foreground">

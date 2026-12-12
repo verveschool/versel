@@ -44,6 +44,11 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
+        <address className="footer-contact">
+          <a href="tel:+917042873035">+91 70428 73035</a>
+          <a href="mailto:talent@verveschool.com">talent@verveschool.com</a>
+          <span>20 H 1A, Sector 63, Noida 201301</span>
+        </address>
         <div className="foot-tail">
           <p>© {new Date().getFullYear()} Jiraiya Education LLP</p>
           <nav aria-label="Legal">
