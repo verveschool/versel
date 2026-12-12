@@ -1100,7 +1100,7 @@ html { scroll-padding-top: 84px; }
 .rail-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);cursor:grab;user-select:none;touch-action:pan-y pinch-zoom}
 .rail-window:active{cursor:grabbing}
 .rail-track,.rail-track ul{display:flex;width:max-content;align-items:center;list-style:none;padding:0;margin:0}
-.rail-track li{width:clamp(146px,17vw,196px);height:76px;display:grid;place-items:center;margin:0;padding:0;list-style:none}
+.rail-track li{background:var(--verve-canvas);width:clamp(146px,17vw,196px);height:76px;display:grid;place-items:center;margin:0;padding:0;list-style:none}
 .rail-track li:before{display:none}
 .rail-track img{pointer-events:none;object-fit:contain;width:70%;height:36px;filter:brightness(0) invert(1);opacity:.73;transition:opacity .24s,transform .24s}
 .rail-track img[data-brand="Ikigai School of AI"]{filter:grayscale(1) invert(1);mix-blend-mode:screen;height:44px}
