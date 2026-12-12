@@ -1092,3 +1092,66 @@ html { scroll-padding-top: 84px; }
  .proof-section .partner-logos {gap:10px}
  .proof-section .partner-logos img {max-width:108px;height:28px}
 }
+
+/* Brand rail */
+.landing .opening{padding-bottom:18px}
+.landing .proof-section{padding:12px 0 36px}
+.rail{width:100%;min-width:0}
+.rail-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);cursor:grab;user-select:none;touch-action:pan-y pinch-zoom}
+.rail-window:active{cursor:grabbing}
+.rail-track,.rail-track ul{display:flex;width:max-content;align-items:center;list-style:none;padding:0;margin:0}
+.rail-track li{background:var(--verve-canvas);width:clamp(146px,17vw,196px);height:76px;display:grid;place-items:center;margin:0;padding:0;list-style:none}
+.rail-track li:before{display:none}
+.rail-track img{pointer-events:none;object-fit:contain;width:70%;height:36px;filter:brightness(0) invert(1);opacity:.73;transition:opacity .24s,transform .24s}
+.rail-track img[data-brand="Ikigai School of AI"]{filter:grayscale(1) invert(1);mix-blend-mode:screen;height:44px}
+.rail-track img[data-brand="Cerebrate Solutions"],.rail-track img[data-brand="Leverage Edu"]{height:44px}
+.rail-track li:hover img{opacity:1;transform:scale(1.05)}
+.rail-controls{display:flex;justify-content:center;gap:4px}
+.rail-controls button {height:44px;width:44px;display:grid;place-items:center;cursor:pointer;color:#c7c5d2;border-radius:50%;transition:background .18s,color .18s}
+.rail-controls button:hover {background:#312944;color:#e4dfff}
+.home-index{max-width:740px;margin:12px auto 90px}
+.home-index a{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--border)}
+.home-index a strong{display:block;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.035em;font-weight:600;line-height:1.25}
+.home-index a span{display:block;font-size:16px;margin-top:5px;color:var(--verve-secondary)}
+.home-index a svg{color:var(--primary);flex-shrink:0;transition:transform .2s}
+.home-index a:hover strong{color:var(--primary)}
+.home-index a:hover svg{transform:translateX(4px)}
+/* Actions */
+.editorial-actions,.upgrade-actions{gap:12px;flex-wrap:wrap}
+:is(.editorial-arrow,.upgrade-text-link,.editorial-button,.upgrade-button){display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;min-height:46px;max-width:100%;padding:11px 21px;gap:8px;font-weight:550;font-size:15px;line-height:1.35;text-align:center;cursor:pointer;transition:background-color .22s,color .22s,border-color .22s,box-shadow .22s,transform .18s}
+:is(.editorial-arrow,.upgrade-text-link){border:1px solid #9273ec96;background:transparent;color:#cdbdff}
+:is(.editorial-arrow,.upgrade-text-link,.editorial-button,.upgrade-button):is(:hover,:focus-visible){text-decoration:none}
+:is(.editorial-arrow,.upgrade-text-link):is(:hover,:focus-visible){background-color:#6942d1;color:white;border-color:#916fff;box-shadow:0 0 22px #835aff3b}
+:is(.editorial-button,.upgrade-button):is(:hover,:focus-visible){background:#7a44e0;color:white;box-shadow:inset 0 1px 0 #ffffff45,0 0 0 1px #ad8bff90,0 4px 26px #8c53ff59}
+:is(.editorial-arrow,.upgrade-text-link,.editorial-button,.upgrade-button):active{transform:scale(.97);box-shadow:none}
+.reading .reading-copy+.editorial-arrow,.reading .information-section .editorial-arrow{margin-top:20px}
+.jd .editorial-actions button[aria-pressed=true]{background:#3a2d5b}
+.jd .editorial-actions button[aria-pressed=true]:hover{background:#6942d1}
+@media(max-width:420px){.opening .editorial-actions{gap:10px}.opening .editorial-actions a{padding:10px 16px;font-size:14px}.rail-track li{width:137px}.rail-track img{height:29px}.home-index{margin-bottom:56px}}
+/* Site directory */
+.foot{background:#151518;border-top:1px solid #303035;color:#bdbdc7;font-size:14px}
+.foot-head,.foot-tail,.foot-tail nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.foot-head{padding:22px 0;border-bottom:1px solid #333339}
+.foot a{display:inline-flex;align-items:center;min-height:44px;gap:6px;transition:color .2s}
+.foot a:hover{color:var(--primary)}
+.foot-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:28px 0}
+.foot-links nav{display:flex;align-items:flex-start;flex-direction:column}
+.foot-links h2{color:#f5f5fa;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:-.01em;margin:0 0 8px}
+.foot-tail{border-top:1px solid #333339;padding:12px 0 22px;font-size:13px;flex-wrap:wrap}
+.foot-tail p{color:inherit;font-size:inherit;margin:0}
+@media(max-width:600px){.foot-links{display:block;padding:6px 0}.foot-links nav{display:block;padding:14px 0;border-bottom:1px solid var(--border)}.foot-links nav:last-child{border-bottom:0}.foot-links nav a{margin-right:18px}.foot-links h2{margin-bottom:0}.foot-tail{gap:2px;flex-direction:column;align-items:start;padding-top:20px}}
+/* Enquiries */
+.contact{max-width:590px;padding:clamp(36px,6vw,80px) 0 90px;min-height:70vh}
+.contact h1{font-size:clamp(36px,5vw,54px);letter-spacing:-.05em;line-height:1.1;text-wrap:balance}
+.contact p{margin:16px 0 24px;color:var(--verve-secondary);font-size:18px;line-height:1.55}
+.contact fieldset{margin:0 0 12px;border:0;padding:0;min-width:0}
+.contact label{display:block;font-size:15px;font-weight:500;margin-top:20px}
+.contact small{font-weight:400;color:var(--verve-secondary)}
+.contact :is(input:not([hidden],[type=checkbox]),textarea,select){display:block;width:100%;background:#232328;border:1px solid #46464e;font-size:16px;padding:12px 14px;border-radius:13px;margin-top:7px;color:white;font-weight:400;min-height:50px;resize:vertical;color-scheme:dark}
+.contact label.agree{display:flex;align-items:flex-start;gap:12px;color:#d2d2dd;font-weight:400;cursor:pointer}
+.contact input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:var(--verve-action);margin-top:2px}
+.policy-link{display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-size:14px;margin-left:32px}
+.contact [role=alert]{color:#ffb6ba;font-size:16px}
+.contact button:disabled{opacity:.65;cursor:progress}
+@media(prefers-reduced-motion:reduce){.rail-track li:hover img,.home-index a:hover svg,.editorial-button:active,.editorial-arrow:active{transform:none}}
+.rail-track img[data-brand="Meritshot"]{filter:grayscale(1) invert(1) brightness(1.35)}

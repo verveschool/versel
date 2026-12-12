@@ -24,11 +24,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/candidates" },
 };
 
-const applyHref =
-  "https://wa.me/917042873035?text=" +
-  encodeURIComponent(
-    "Hi Verveschool,\n\nI would like to apply for customer-facing roles.\n\nName:\nCity:\nCurrent role:\nYears of experience:\nLinkedIn:\nResume:\nWhy do you think you would do well in a customer-facing role?",
-  );
+const applyHref = "/contact?type=candidate";
 const stages = [
   [
     "We read your application",
@@ -78,22 +74,7 @@ export default function CandidatesPage() {
                 Explore jobs
               </Link>
               <a className="editorial-arrow" href={applyHref}>
-                Apply on WhatsApp{" "}
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                >
-                  <path
-                    d="M4 12 12 4M5 4H12V11"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                Share your profile
               </a>
             </div>
           </div>
@@ -145,9 +126,7 @@ export default function CandidatesPage() {
             ))}
           </ol>
           <p className="support-note">
-            Your WhatsApp application opens as a draft. Review it before
-            sending. Send corrections to{" "}
-            <a href="mailto:talent@verveschool.com">talent@verveschool.com</a>.
+            Need to correct something? <a href="/contact">Send us a message.</a>
           </p>
         </section>
         <section id="faq" className="editorial-band white-band">
@@ -183,26 +162,11 @@ export default function CandidatesPage() {
             <h2>Share your profile</h2>
             <div>
               <p>
-                Send your résumé and city. A scout will contact you if a role
-                fits.
+                Tell us about your experience and city. A scout will contact you
+                if a role fits.
               </p>
               <a className="editorial-button inverse-button" href={applyHref}>
-                Apply on WhatsApp{" "}
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                >
-                  <path
-                    d="M4 12 12 4M5 4H12V11"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                Share your profile
               </a>
             </div>
           </div>

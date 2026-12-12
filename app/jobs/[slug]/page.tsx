@@ -1,6 +1,6 @@
 import { openings } from "@/lib/openings";
 import { RoleActions } from "@/components/role-history";
-import { jobs, status, enquiry, paths } from "@/lib/jobs";
+import { jobs, status, paths } from "@/lib/jobs";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ShareRole } from "@/components/share-role";
@@ -157,22 +157,25 @@ export default async function Description(props: Props) {
           <h2>{j.guide ? "Interested in this role?" : "Next steps"}</h2>
           {j.guide && (
             <p>
-              Ask a scout about employers, locations and pay. You can edit the
-              WhatsApp message before sending it.
+              Share your profile to ask a scout about employers, locations and
+              pay.
             </p>
           )}
           <div className="editorial-actions">
             {state === "Closed" ? (
               <strong>Applications closed</strong>
             ) : (
-              <a className="editorial-button" href={enquiry(j)}>
-                {j.guide
-                  ? "Ask about openings"
-                  : state === "Open"
-                    ? "Apply on WhatsApp"
-                    : "Check availability"}{" "}
-                ↗
-              </a>
+              <Link
+                className="editorial-button"
+                href={
+                  "/contact?type=candidate&role=" +
+                  encodeURIComponent(
+                    j.guide ? j.title : j.title + " at " + j.company,
+                  )
+                }
+              >
+                {j.guide ? "Ask about openings" : "Apply now"}
+              </Link>
             )}
           </div>
         </section>

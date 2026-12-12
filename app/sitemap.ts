@@ -78,6 +78,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   return [
+    { url: absoluteUrl("/contact") },
     { url: absoluteUrl("/jobs") },
     ...jobs
       .filter((j) => j.guide || (j.published && status(j) === "Open"))

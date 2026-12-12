@@ -106,7 +106,7 @@ export default function WorkspacePage() {
             </a>
             <a
               className="upgrade-text-link"
-              href="mailto:talent@verveschool.com?subject=VerveSchool%20Workspace%20access"
+              href="/contact?role=Workspace%20access"
             >
               Contact VerveSchool about access
             </a>

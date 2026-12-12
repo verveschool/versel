@@ -161,33 +161,6 @@ export function status(job: Job) {
     ? "Open"
     : "Closed";
 }
-export function enquiry(job: Job) {
-  if (job.guide)
-    return (
-      "https://wa.me/917042873035?text=" +
-      encodeURIComponent(
-        "Hi Verveschool, are there any openings for the role of " +
-          job.title +
-          "?\n\nCity:\nExperience:",
-      )
-    );
-  return (
-    "https://wa.me/917042873035?text=" +
-    encodeURIComponent(
-      "Hi Verveschool, " +
-        (status(job) === "Open"
-          ? "I’d like to apply for "
-          : "is this role currently open? ") +
-        job.title +
-        " at " +
-        job.company +
-        " (" +
-        job.city +
-        ").\n\nName:\nCity:\nExperience:",
-    )
-  );
-}
-
 export const paths: Record<
   string,
   { next: string; related: string[]; tip: string }
