@@ -901,7 +901,7 @@ html { scroll-padding-top: 84px; }
 }
 
 /* Charcoal public site */
-:root { --verve-canvas:#19191c; --verve-surface:#242428; --verve-divider:#38383e; --verve-secondary:#b6b6c0; --verve-action:#6944ce; --verve-action-hover:#7551db; }
+:root { --verve-canvas:#19191c; --verve-surface:#242428; --verve-divider:#38383e; --verve-secondary:#b6b6c0; --verve-action:#6944ce; --verve-action-hover:#805be8; }
 .editorial-nav {border:0;background:rgb(25 25 28 / 93%)}
 .nav-inner {min-height:64px}
 .editorial-wordmark {font-size:21px}
@@ -909,7 +909,8 @@ html { scroll-padding-top: 84px; }
 .desktop-links a[aria-current=page]::after {display:none}
 .editorial-actions {gap:24px;margin-top:25px}
 .editorial-button,.upgrade-button,.inverse-button {background:var(--verve-action);color:white;border:0;border-radius:28px;min-height:46px;padding:12px 22px;font-weight:550;font-size:15px}
-.editorial-button:hover,.inverse-button:hover {background:var(--verve-action-hover);color:white}
+.editorial-button:focus-visible,.inverse-button:focus-visible {background:var(--verve-action-hover);color:white}
+@media (hover:hover) and (pointer:fine) {.editorial-button:hover,.inverse-button:hover {background:var(--verve-action-hover);color:white}}
 .editorial-arrow {font-size:15px;font-weight:500}
 .opening {display:grid;grid-template-columns:1.45fr 1fr;align-items:center;padding:40px 0 58px}
 .opening h1,.detail-hero h1,.directory h1,.jd h1,.upgrade-main h1,.standard-main h1 {font-size:clamp(2.25rem,5.15vw,3.85rem);letter-spacing:-.055em;line-height:1.07;font-weight:620;text-wrap:balance}
@@ -1122,7 +1123,8 @@ html { scroll-padding-top: 84px; }
 :is(.editorial-arrow,.upgrade-text-link){border:1px solid #9273ec96;background:transparent;color:#cdbdff}
 :is(.editorial-arrow,.upgrade-text-link,.editorial-button,.upgrade-button):is(:hover,:focus-visible){text-decoration:none}
 :is(.editorial-arrow,.upgrade-text-link):is(:hover,:focus-visible){background-color:#6942d1;color:white;border-color:#916fff;box-shadow:0 0 22px #835aff3b}
-:is(.editorial-button,.upgrade-button):is(:hover,:focus-visible){background:#7a44e0;color:white;box-shadow:inset 0 1px 0 #ffffff45,0 0 0 1px #ad8bff90,0 4px 26px #8c53ff59}
+:is(.editorial-button,.upgrade-button):focus-visible{background:#7a44e0;color:white;box-shadow:inset 0 1px 0 #ffffff45,0 0 0 1px #ad8bff90,0 4px 26px #8c53ff59}
+@media (hover:hover) and (pointer:fine) {:is(.editorial-button,.upgrade-button):hover{background:#7a44e0;color:white;box-shadow:inset 0 1px 0 #ffffff45,0 0 0 1px #ad8bff90,0 4px 26px #8c53ff59}}
 :is(.editorial-arrow,.upgrade-text-link,.editorial-button,.upgrade-button):active{transform:scale(.97);box-shadow:none}
 .reading .reading-copy+.editorial-arrow,.reading .information-section .editorial-arrow{margin-top:20px}
 .jd .editorial-actions button[aria-pressed=true]{background:#3a2d5b}
@@ -1167,9 +1169,16 @@ html { scroll-padding-top: 84px; }
       transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 140ms ease;
     }
 
-    :is(.editorial-button,.upgrade-button):is(:hover,:focus-visible) {
+    :is(.editorial-button,.upgrade-button):focus-visible {
       box-shadow: none;
       background: var(--verve-action-hover);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :is(.editorial-button,.upgrade-button):hover {
+        box-shadow: none;
+        background: var(--verve-action-hover);
+      }
     }
 
     :is(.editorial-arrow,.upgrade-text-link):is(:hover,:focus-visible) {
@@ -1192,6 +1201,31 @@ html { scroll-padding-top: 84px; }
     .home-index a { padding-block: 19px; }
     .home-index a:hover,
     .home-index a:focus-visible { padding-inline: 8px; }
+
+    .landing .opening {
+      padding-top: 30px;
+      padding-bottom: 12px;
+    }
+
+    .landing .opening .sculpture {
+      width: min(72%, 230px);
+      margin: 0 auto;
+    }
+
+    .landing .proof-section {
+      padding-top: 4px;
+      padding-bottom: 24px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .rail-track li { width: clamp(120px, 36vw, 132px); }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(.editorial-button,.upgrade-button):hover {
+      background: var(--verve-action-hover);
+    }
   }
 
 .rail-track img[data-brand="Meritshot"]{filter:grayscale(1) invert(1) brightness(1.35)}
