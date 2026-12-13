@@ -901,7 +901,7 @@ html { scroll-padding-top: 84px; }
 }
 
 /* Charcoal public site */
-:root { --verve-canvas:#19191c; --verve-surface:#242428; --verve-divider:#38383e; --verve-secondary:#b6b6c0; --verve-action:#6944ce; --verve-action-hover:#805be8; }
+:root { --verve-canvas:#19191c; --verve-surface:#242428; --verve-divider:#38383e; --verve-secondary:#b6b6c0; --verve-action:#6944ce; --verve-action-hover:#7651dc; }
 .editorial-nav {border:0;background:rgb(25 25 28 / 93%)}
 .nav-inner {min-height:64px}
 .editorial-wordmark {font-size:21px}
