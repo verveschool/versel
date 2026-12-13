@@ -1142,7 +1142,58 @@ html { scroll-padding-top: 84px; }
 .policy-link{display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-size:14px;margin-left:32px}
 .contact [role=alert]{color:#ffb6ba;font-size:16px}
 .contact button:disabled{opacity:.65;cursor:progress}
-@media(prefers-reduced-motion:reduce){.rail-track li:hover img,.home-index a:hover svg,.editorial-button:active,.editorial-arrow:active{transform:none}}
+  @media(prefers-reduced-motion:reduce){.rail-track li:hover img,.home-index a:hover svg,.editorial-button:active,.editorial-arrow:active{transform:none}}
+
+  /* Calm, responsive feedback: emphasize the control itself, not a glow. */
+  @media (prefers-reduced-motion: no-preference) {
+    .home-index a {
+      transition: background-color 180ms ease, padding-inline 180ms ease;
+    }
+
+    .home-index a:hover,
+    .home-index a:focus-visible {
+      padding-inline: 12px;
+      background-color: color-mix(in srgb, var(--verve-surface) 58%, transparent);
+    }
+
+    .home-index a svg {
+      transition: transform 180ms cubic-bezier(.2,.8,.2,1), color 180ms ease;
+    }
+
+    .editorial-button,
+    .editorial-arrow,
+    .upgrade-button,
+    .upgrade-text-link {
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 140ms ease;
+    }
+
+    :is(.editorial-button,.upgrade-button):is(:hover,:focus-visible) {
+      box-shadow: none;
+      background: var(--verve-action-hover);
+    }
+
+    :is(.editorial-arrow,.upgrade-text-link):is(:hover,:focus-visible) {
+      box-shadow: none;
+      background: color-mix(in srgb, var(--verve-action) 18%, transparent);
+      border-color: var(--verve-accent-ink);
+    }
+
+    :is(.editorial-button,.editorial-arrow,.upgrade-button,.upgrade-text-link):active {
+      transform: scale(.98);
+    }
+  }
+
+  .rail:focus-visible {
+    outline: var(--verve-focus);
+    outline-offset: 5px;
+  }
+
+  @media (max-width: 680px) {
+    .home-index a { padding-block: 19px; }
+    .home-index a:hover,
+    .home-index a:focus-visible { padding-inline: 8px; }
+  }
+
 .rail-track img[data-brand="Meritshot"]{filter:grayscale(1) invert(1) brightness(1.35)}
 
 /* Contact and site directory */

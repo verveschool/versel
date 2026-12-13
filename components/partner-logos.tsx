@@ -105,7 +105,8 @@ export function PartnerLogos() {
     <div
       className="rail"
       role="group"
-      aria-label="Organisations we’ve worked with"
+      tabIndex={0}
+      aria-label="Organisations we’ve worked with. Use the left and right arrow keys to browse."
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
           e.preventDefault();
